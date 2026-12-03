@@ -44,3 +44,9 @@ Link to source repositories only when GitHub confirms they are public. Never exp
 ## Before launch
 
 Complete approved CV and background details, optimize large animations, verify mobile presentation and accessibility, and merge an approved release to `main`.
+
+## Languages
+
+English remains the default at `/`, `/projects/` and `/contact/`. Swedish and Russian use `/sv/` and `/ru/` with equivalent general-page routes. The header language selector uses real links, preserves the current section anchor when JavaScript is available, and works without JavaScript. General-page navigation stays in the selected locale; project detail articles are intentionally English-only. Session storage preserves the general-page language when returning from a detail article. No automatic translation or browser-language redirects are used.
+
+Shared templates live in `src/views/`; translation catalogs, paths, summaries and pluralization live in `src/i18n/`. `npm run build` validates the nine general-page routes, locale links, form endpoints, gallery content, and original English detail routes. The same check works with the preview base path.

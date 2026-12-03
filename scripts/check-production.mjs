@@ -11,6 +11,7 @@ const required = [
   'projects/grim-farmlore/index.html',
   'projects/tic-tac-toe/index.html',
   'projects/ninja-frog-saga/index.html',
+  ...['sv', 'ru'].flatMap(lang => ['index.html', 'projects/index.html', 'contact/index.html'].map(path => lang + '/' + path)),
   'favicon.svg', 'robots.txt',
 ];
 const failures = [];
@@ -79,4 +80,4 @@ for (const name of [
 }
 
 if (failures.length) throw new Error('Production validation failed:\n' + failures.join('\n'));
-console.log('Production output verified: ten pages, safe links, no preview noindex, and locally available assets.');
+console.log('Production output verified: 16 pages, safe links, no preview noindex, and locally available assets.');

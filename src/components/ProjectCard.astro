@@ -2,35 +2,42 @@
 import type { Project } from '../data/projects';
 import ProjectVisual from './ProjectVisual.astro';
 import { sitePath } from '../utils/paths';
+import { translator, sharedMessages, type Locale } from '../i18n/locale';
+import { projectsMessages } from '../i18n/projects';
+import { localizedProjectSummary, timeframeMessages, localizedProjectAlt } from '../i18n/projectCards';
 
 interface Props {
   project: Project;
   index: number;
   prominent?: boolean;
   tags?: readonly string[];
+  locale?: Locale;
 }
-const { project, index, prominent = false, tags } = Astro.props;
+const { project, index, prominent = false, tags, locale = 'en' } = Astro.props;
+const t = translator(locale, sharedMessages);
+const tagText = translator(locale, projectsMessages);
+const timeText = translator(locale, timeframeMessages);
 const displayedTags = tags ?? project.stack.slice(0, 4);
 ---
 <article class={'project-card' + (prominent ? ' project-card--prominent' : '')}>
-  <a class="project-card__visual" href={sitePath('projects/' + project.slug + '/')} aria-label={'Read about ' + project.title}>
+  <a class="project-card__visual" href={sitePath('projects/' + project.slug + '/')} aria-label={t('Read about') + ' ' + project.title}>
     {project.coverImage ? (
-      <img class="project-image" src={sitePath(project.coverImage)} alt={project.coverAlt ?? project.title} loading="lazy" decoding="async" />
-    ) : <ProjectVisual variant={project.visual} />}
+      <img class="project-image" src={sitePath(project.coverImage)} alt={localizedProjectAlt(project, locale)} loading="lazy" decoding="async" />
+    ) : <ProjectVisual locale={locale} variant={project.visual} />}
     <span class="visual-link-indicator" aria-hidden="true">↗</span>
   </a>
   <div class="project-card__body">
     <div class="project-card__meta">
-      <span>{String(index + 1).padStart(2, '0')} / {project.category === 'game' ? 'GAME DEVELOPMENT' : 'SOFTWARE'}</span>
-      <span>{project.timeframe}</span>
+      <span>{String(index + 1).padStart(2, '0')} / {project.category === 'game' ? t('GAME DEVELOPMENT') : t('SOFTWARE')}</span>
+      <span>{timeText(project.timeframe)}</span>
     </div>
     <div class="project-card__heading">
       <h3><a href={sitePath('projects/' + project.slug + '/')}>{project.title}</a></h3>
       <span class="arrow-badge" aria-hidden="true">↗</span>
     </div>
-    <p>{project.summary}</p>
-    <div class="tag-row" aria-label="Technologies used">
-      {displayedTags.map((tag) => <span class="tag">{tag}</span>)}
+    <p>{localizedProjectSummary(project, locale)}</p>
+    <div class="tag-row" aria-label={t("Technologies used")}>
+      {displayedTags.map((tag) => <span class="tag">{tagText(tag)}</span>)}
     </div>
   </div>
 </article>
