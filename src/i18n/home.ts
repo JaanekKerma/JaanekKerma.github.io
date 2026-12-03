@@ -38,7 +38,7 @@ export const homeMessages: Messages = {
   },
   "I'm": {
     "sv": "Jag heter",
-    "ru": "Я —"
+    "ru": "Я"
   },
   "— a programmer with experience in C# software development and game projects. I like turning complicated problems into systems that feel intuitive to use.": {
     "sv": "— programmerare med erfarenhet av mjukvaruutveckling i C# och spelprojekt. Jag tycker om att omvandla komplexa problem till intuitiva system.",
