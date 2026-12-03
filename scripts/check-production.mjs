@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 const root = 'dist';
 const required = [
   'index.html', 'projects/index.html', 'contact/index.html',
+  'projects/rumor-ruckus/index.html',
   'projects/fortunes-gate/index.html',
   'projects/site-zero/index.html',
   'projects/takstrid/index.html',
@@ -59,8 +60,12 @@ for (const file of listFiles(root).filter((p) => p.endsWith('.html'))) {
 if (existsSync(join(root, 'index.html'))) {
   const home = readFileSync(join(root, 'index.html'), 'utf8');
   if (!home.includes('Projects worth')) failures.push('Production homepage does not contain portfolio content');
+  if (!home.includes('hero-visual-footer" href="/projects/rumor-ruckus/"')) failures.push('Rumor Ruckus flagship link missing');
   if (home.includes('DEVELOPMENT PREVIEW')) failures.push('Preview marker present on production homepage');
 }
+
+const rumorHtml = readFileSync(join(root, 'projects/rumor-ruckus/index.html'), 'utf8');
+if (!rumorHtml.includes('https://ruscemp.itch.io/rumor-ruckus') || !rumorHtml.includes('AI-assisted development')) failures.push('Rumor Ruckus play link or AI disclosure missing');
 
 const fg = readFileSync(join(root, 'projects/fortunes-gate/index.html'), 'utf8');
 for (const name of [
@@ -74,4 +79,4 @@ for (const name of [
 }
 
 if (failures.length) throw new Error('Production validation failed:\n' + failures.join('\n'));
-console.log('Production output verified: nine pages, safe links, no preview noindex, and locally available assets.');
+console.log('Production output verified: ten pages, safe links, no preview noindex, and locally available assets.');

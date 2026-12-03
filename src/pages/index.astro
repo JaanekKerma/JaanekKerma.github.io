@@ -32,13 +32,13 @@ const moreProjectCount = projects.length - featuredProjects.length;
     </div>
     <div class="hero-right">
       <div class="hero-visual-header"><span>FEATURED BUILD / 001</span><span class="online-dot" aria-hidden="true"></span></div>
-      <ProjectVisual variant="fortune" large />
-      <a class="hero-visual-footer" href={sitePath("projects/fortunes-gate/")}>
-        <div><span>UNITY · C# · 2026</span><strong>Fortune's Gate</strong></div>
+      <ProjectVisual variant="rumor" large />
+      <a class="hero-visual-footer" href={sitePath("projects/rumor-ruckus/")}>
+        <div><span>UNITY · C# · 2026</span><strong>Rumor Ruckus</strong></div>
         <span class="circle-arrow" aria-hidden="true">↗</span>
       </a>
-      <div class="hero-orbit-tag tag-top">LOGIC<br />+1</div>
-      <div class="hero-orbit-tag tag-bottom">3D / SYSTEMS</div>
+      <div class="hero-orbit-tag tag-top">RUMOR<br />Δ 1</div>
+      <div class="hero-orbit-tag tag-bottom">SIM / SYSTEMS</div>
     </div>
     <div class="hero-index" aria-hidden="true">01 — 03 / FEATURED PROJECTS</div>
   </section>
@@ -58,7 +58,7 @@ const moreProjectCount = projects.length - featuredProjects.length;
       <div class="home-project-more">
         <span class="section-eyebrow">THE COMPLETE COLLECTION</span>
         <p>{moreProjectCount} more game projects, from early experiments to completed university work.</p>
-        <a class="text-link" href={sitePath("projects/")}>Browse all six projects <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={sitePath("projects/")}>Browse all {projects.length} projects <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
