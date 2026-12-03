@@ -1,11 +1,40 @@
 ---
 import type { ProjectVisual as VisualType } from '../data/projects';
 
+import type { Locale, Messages } from '../i18n/locale';
+const localizedLabels: Messages = {
+  "fortune": {
+    "sv": "Abstrakt diagram över talenheter som passerar aritmetiska portar",
+    "ru": "Абстрактная схема числовых объектов, проходящих через арифметические ворота"
+  },
+  "arena": {
+    "sv": "Abstrakt taktiskt arenadiagram med sikte",
+    "ru": "Абстрактная тактическая схема арены с прицелом"
+  },
+  "tictactoe": {
+    "sv": "Stiliserat tre-i-rad-bräde i en stjärnhimmel",
+    "ru": "Стилизованное поле для крестиков-ноликов на фоне звёзд"
+  },
+  "takstrid": {
+    "sv": "Illustrativt ljudvågsgränssnitt för ljudbaserad navigering",
+    "ru": "Иллюстрация звуковых волн для навигации по звуку"
+  },
+  "farmlore": {
+    "sv": "Stiliserad pixelkonst med gård, mörk skog, spelare och monster",
+    "ru": "Пиксельная иллюстрация фермы и тёмного леса с игроком и монстром"
+  },
+  "frog": {
+    "sv": "Stiliserad ninjagroda som hoppar mellan skogsplattformar",
+    "ru": "Стилизованная лягушка-ниндзя прыгает между лесными платформами"
+  }
+};
+
 interface Props {
   variant: VisualType;
   large?: boolean;
+  locale?: Locale;
 }
-const { variant, large = false } = Astro.props;
+const { variant, large = false, locale = 'en' } = Astro.props;
 const labels: Record<VisualType, string> = {
   fortune: 'Abstract diagram of number entities flowing through arithmetic gates',
   arena: 'Abstract tactical arena diagram with targeting reticle',
@@ -15,7 +44,7 @@ const labels: Record<VisualType, string> = {
   frog: 'Stylized ninja frog jumping between forest platforms',
 };
 ---
-<div class={'project-visual visual-' + variant + (large ? ' visual-large' : '')} role="img" aria-label={labels[variant]}>
+<div class={'project-visual visual-' + variant + (large ? ' visual-large' : '')} role="img" aria-label={(locale === 'en' ? undefined : localizedLabels[variant]?.[locale]) ?? labels[variant]}>
   <span class="visual-corner visual-corner--tl" aria-hidden="true"></span>
   <span class="visual-corner visual-corner--br" aria-hidden="true"></span>
   {variant === 'fortune' && (

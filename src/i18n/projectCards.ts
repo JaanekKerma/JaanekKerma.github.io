@@ -53,3 +53,27 @@ export const timeframeMessages: Messages = {
   }
 };
 export function localizedProjectSummary(project: Project, locale: Locale) { return locale === 'en' ? project.summary : summaries[project.slug]?.[locale] ?? project.summary; }
+
+const coverAltMessages: Messages = {
+  "fortunes-gate": {
+    "sv": "Omslagsbild för Fortune's Gate: matematiska portar och den splittrade Nexus",
+    "ru": "Обложка Fortune's Gate: математические ворота и расколотый Nexus"
+  },
+  "site-zero": {
+    "sv": "Omslagsbild för Site Zero",
+    "ru": "Обложка Site Zero"
+  },
+  "takstrid": {
+    "sv": "Omslagsbild för Takstrid",
+    "ru": "Обложка Takstrid"
+  },
+  "grim-farmlore": {
+    "sv": "Omslagsbild för Grim Farmlore",
+    "ru": "Обложка Grim Farmlore"
+  },
+  "tic-tac-toe": {
+    "sv": "Omslagsbild för Tic Tac Toe",
+    "ru": "Обложка Tic Tac Toe"
+  }
+};
+export function localizedProjectAlt(project: Project, locale: Locale) { return (locale === 'en' ? undefined : coverAltMessages[project.slug]?.[locale]) ?? project.coverAlt ?? project.title; }

@@ -43,7 +43,7 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
     <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
     <title>{title}</title>
   </head>
-  <body>
+  <body data-site-root={sitePath('')} data-general-page={String(generalPage)}>
     {isPreview && <div class="preview-banner" role="note"><strong>{t("DEVELOPMENT PREVIEW")}</strong><span>{t("Design iteration 01 — not the final portfolio")}</span></div>}
     <CodeRain />
     <a class="skip-link" href="#main-content">{t("Skip to content")}</a>
@@ -59,7 +59,7 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
               {navItems.map((item) => <a href={'#' + item.id}>{item.label}</a>)}
             </nav>
           )}
-          {generalPage && <details class="language-switch">
+          {generalPage && <details class="language-switch" data-language-switch>
             <summary aria-label={t("Language")}><span aria-hidden="true">◎</span> {locale.toUpperCase()} <span aria-hidden="true">▾</span></summary>
             <nav aria-label={t("Language")}>
               {locales.map((lang) => <a href={localizedPath(lang, pagePath)} lang={lang} hreflang={lang} aria-current={lang === locale ? 'page' : undefined}>{languageNames[lang]}</a>)}
@@ -165,9 +165,44 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
       .language-switch nav a { display: block; padding: 8px 10px; text-decoration: none; color: var(--white); }
       .language-switch nav a:hover, .language-switch nav a:focus-visible, .language-switch nav a[aria-current] { color: var(--lime); }
       .project-language-note { font-size: .78rem; color: var(--muted); margin: 0 0 8px; }
+      @media (max-width: 860px) { .site-header .header-actions { gap: 7px; } }
       @media (max-width: 430px) { .language-switch summary { padding: 6px; } .language-switch summary > span:first-child { display: none; } }
     </style>
     <script>
+      // Keep general-page navigation in the chosen language even after visiting an English project detail.
+      const currentLocale = document.documentElement.lang;
+      const base = document.body.dataset.siteRoot ?? '/';
+      try {
+        if (document.body.dataset.generalPage === 'true') {
+          sessionStorage.setItem('portfolio-locale', currentLocale);
+        } else {
+          const previousLocale = sessionStorage.getItem('portfolio-locale');
+          if (previousLocale === 'sv' || previousLocale === 'ru') {
+            for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+              const url = new URL(link.href);
+              if (url.origin === location.origin && [base, base + 'projects/', base + 'contact/'].includes(url.pathname)) {
+                url.pathname = base + previousLocale + '/' + url.pathname.slice(base.length);
+                link.href = url.href;
+              }
+            }
+          }
+        }
+      } catch { /* Storage is optional; normal links always work. */ }
+      const languageSwitch = document.querySelector<HTMLDetailsElement>('[data-language-switch]');
+      languageSwitch?.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (location.hash) link.hash = location.hash;
+        });
+      });
+      document.addEventListener('click', (event) => {
+        if (languageSwitch && event.target instanceof Node && !languageSwitch.contains(event.target)) languageSwitch.open = false;
+      });
+      languageSwitch?.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && languageSwitch.open) {
+          languageSwitch.open = false;
+          languageSwitch.querySelector('summary')?.focus();
+        }
+      });
       const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
       const drawer = document.querySelector<HTMLElement>('[data-site-drawer]');
       const panel = document.querySelector<HTMLElement>('[data-drawer-panel]');

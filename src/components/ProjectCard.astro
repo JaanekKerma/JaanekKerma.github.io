@@ -4,7 +4,7 @@ import ProjectVisual from './ProjectVisual.astro';
 import { sitePath } from '../utils/paths';
 import { translator, sharedMessages, type Locale } from '../i18n/locale';
 import { projectsMessages } from '../i18n/projects';
-import { localizedProjectSummary, timeframeMessages } from '../i18n/projectCards';
+import { localizedProjectSummary, timeframeMessages, localizedProjectAlt } from '../i18n/projectCards';
 
 interface Props {
   project: Project;
@@ -22,8 +22,8 @@ const displayedTags = tags ?? project.stack.slice(0, 4);
 <article class={'project-card' + (prominent ? ' project-card--prominent' : '')}>
   <a class="project-card__visual" href={sitePath('projects/' + project.slug + '/')} aria-label={t('Read about') + ' ' + project.title}>
     {project.coverImage ? (
-      <img class="project-image" src={sitePath(project.coverImage)} alt={project.coverAlt ?? project.title} loading="lazy" decoding="async" />
-    ) : <ProjectVisual variant={project.visual} />}
+      <img class="project-image" src={sitePath(project.coverImage)} alt={localizedProjectAlt(project, locale)} loading="lazy" decoding="async" />
+    ) : <ProjectVisual locale={locale} variant={project.visual} />}
     <span class="visual-link-indicator" aria-hidden="true">↗</span>
   </a>
   <div class="project-card__body">

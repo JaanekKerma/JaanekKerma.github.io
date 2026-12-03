@@ -6,7 +6,6 @@ interface Props { locale?: Locale }
 const { locale = 'en' } = Astro.props;
 const t = translator(locale, contactMessages);
 const localPath = (path = '') => localizedPath(locale, path);
-import { sitePath } from '../utils/paths';
 
 const email = 'jaanek.kerma@gmail.com';
 const phoneDisplay = '076 212 69 22';
