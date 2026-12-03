@@ -19,7 +19,7 @@ for (const lang of locales) {
     const label = path || '/';
     assert.ok(new RegExp('<html[^>]*lang="' + lang + '"').test(html), label + ': incorrect document language');
     assert.ok(html.includes(markers[lang][index]), label + ': missing translated content');
-    assert.ok(html.includes('data-language-switch'), label + ': language selector missing');
+    assert.ok(/<details\b[^>]*\bdata-language-switch\b/.test(html), label + ': language selector missing');
     for (const alternative of locales) {
       const expected = base + localePath(alternative, route);
       assert.ok(html.includes('hreflang="' + alternative + '"'), label + ': missing alternate language');
@@ -42,7 +42,7 @@ for (const lang of locales) {
 for (const slug of ['rumor-ruckus','fortunes-gate','site-zero','takstrid','grim-farmlore','tic-tac-toe','ninja-frog-saga']) {
   const html = read('projects/' + slug);
   assert.ok(/<html[^>]*lang="en"/.test(html), slug + ': detail language changed');
-  assert.ok(!html.includes('data-language-switch'), slug + ': detail selector should not imply translated content');
+  assert.ok(!/<details\b[^>]*\bdata-language-switch\b/.test(html), slug + ': detail selector should not imply translated content');
   for (const lang of ['sv','ru']) assert.ok(!existsSync(join('dist',lang,'projects',slug,'index.html')), slug + ': unexpected localized detail');
 }
 console.log('Localization verified: 9 general routes, 7 English project details, language links, gallery and contact form.');
