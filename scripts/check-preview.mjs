@@ -13,6 +13,7 @@ const required = [
   'projects/grim-farmlore/index.html',
   'projects/tic-tac-toe/index.html',
   'projects/ninja-frog-saga/index.html',
+  ...['sv', 'ru'].flatMap(lang => ['index.html', 'projects/index.html', 'contact/index.html'].map(path => lang + '/' + path)),
   'favicon.svg',
 ];
 if (existsSync(join(root, 'projects/wpf-settings/index.html'))) {
@@ -105,7 +106,7 @@ const navByPage = new Map([
 for (const filename of allFiles(root).filter((file) => file.endsWith('.html'))) {
   const page = relative(root, filename).replaceAll('\\', '/');
   const html = readFileSync(filename, 'utf8');
-  const expected = navByPage.get(page)
+  const expected = navByPage.get(page.replace(/^(sv|ru)\//, ''))
     ?? (page.startsWith('projects/') ? ['project-top', 'project-overview', 'project-systems'] : []);
   const nav = html.match(/<nav class="main-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   if (!nav) {
@@ -239,4 +240,4 @@ if (!fortuneHtml.includes('case-gallery--fortune')) {
 if (broken.length) {
   throw new Error('Invalid preview output:\n' + broken.join('\n'));
 }
-console.log('Preview verified: 10 pages, forbidden project absent, favicon, scoped links, and noindex metadata.');
+console.log('Preview verified: 16 pages, forbidden project absent, favicon, scoped links, and noindex metadata.');
