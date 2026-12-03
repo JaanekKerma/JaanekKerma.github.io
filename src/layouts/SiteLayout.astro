@@ -3,6 +3,7 @@ import '../styles/global.css';
 import CodeRain from '../components/CodeRain.astro';
 import { sitePath } from '../utils/paths';
 import { projects } from '../data/projects';
+import { locales, languageNames, localizedPath, translator, sharedMessages, type Locale } from '../i18n/locale';
 
 interface NavItem { label: string; id: string; }
 interface Props {
@@ -10,16 +11,21 @@ interface Props {
   description: string;
   type?: 'website' | 'article';
   navItems?: NavItem[];
+  locale?: Locale;
 }
-const { title, description, type = 'website', navItems = [] } = Astro.props;
+const { title, description, type = 'website', navItems = [], locale = 'en' } = Astro.props;
+const t = translator(locale, sharedMessages);
+const localPath = (path = '') => localizedPath(locale, path);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const onProjects = Astro.url.pathname.startsWith(sitePath('projects/'));
-const onContact = Astro.url.pathname.startsWith(sitePath('contact/'));
-const onHome = Astro.url.pathname === sitePath('');
+const onProjects = Astro.url.pathname.startsWith(localPath('projects/'));
+const onContact = Astro.url.pathname.startsWith(localPath('contact/'));
+const onHome = Astro.url.pathname === localPath('');
+const generalPage = type !== 'article';
+const pagePath = onContact ? 'contact/' : onProjects ? 'projects/' : '';
 const isPreview = import.meta.env.BASE_URL.includes('/preview/');
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,63 +37,73 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
     <meta property="og:url" content={canonicalUrl.href} />
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href={canonicalUrl.href} />
+    {generalPage && locales.map((lang) => <link rel="alternate" hreflang={lang} href={new URL(localizedPath(lang, pagePath), Astro.site).href} />)}
+    {generalPage && <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("en", pagePath), Astro.site).href} />}
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
-    {isPreview && <div class="preview-banner" role="note"><strong>DEVELOPMENT PREVIEW</strong><span>Design iteration 01 — not the final portfolio</span></div>}
+    {isPreview && <div class="preview-banner" role="note"><strong>{t("DEVELOPMENT PREVIEW")}</strong><span>{t("Design iteration 01 — not the final portfolio")}</span></div>}
     <CodeRain />
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{t("Skip to content")}</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href={sitePath("")} aria-label="Jaanek Kerma — home">
+        <a class="brand" href={localPath("")} aria-label={t("Jaanek Kerma — home")}>
           <span class="brand-symbol">J<span>K</span><span class="brand-point">.</span></span>
-          <span class="brand-copy"><strong>JAANEK KERMA</strong><small>GAME & SOFTWARE DEVELOPMENT</small></span>
+          <span class="brand-copy"><strong>JAANEK KERMA</strong><small>{t("GAME & SOFTWARE DEVELOPMENT")}</small></span>
         </a>
         <div class="header-actions">
           {navItems.length > 0 && (
-            <nav class="main-nav" aria-label="Sections of this page">
+            <nav class="main-nav" aria-label={t("Sections of this page")}>
               {navItems.map((item) => <a href={'#' + item.id}>{item.label}</a>)}
             </nav>
           )}
-          <button class="menu-trigger" type="button" data-menu-trigger aria-controls="site-drawer" aria-expanded="false" aria-label="Open navigation menu">
-            <span class="menu-trigger-copy">Menu</span>
+          {generalPage && <details class="language-switch">
+            <summary aria-label={t("Language")}><span aria-hidden="true">◎</span> {locale.toUpperCase()} <span aria-hidden="true">▾</span></summary>
+            <nav aria-label={t("Language")}>
+              {locales.map((lang) => <a href={localizedPath(lang, pagePath)} lang={lang} hreflang={lang} aria-current={lang === locale ? 'page' : undefined}>{languageNames[lang]}</a>)}
+            </nav>
+          </details>}
+          <button class="menu-trigger" type="button" data-menu-trigger data-open-label={t("Open navigation menu")} data-close-label={t("Close navigation menu")} aria-controls="site-drawer" aria-expanded="false" aria-label={t("Open navigation menu")}>
+            <span class="menu-trigger-copy">{t("Menu")}</span>
             <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
           </button>
         </div>
       </div>
     </header>
     <div class="site-drawer" id="site-drawer" data-site-drawer hidden>
-      <button class="drawer-backdrop" type="button" data-drawer-close tabindex="-1" aria-label="Close navigation menu"></button>
-      <aside class="drawer-panel" data-drawer-panel role="dialog" aria-modal="true" aria-label="Explore the portfolio">
+      <button class="drawer-backdrop" type="button" data-drawer-close tabindex="-1" aria-label={t("Close navigation menu")}></button>
+      <aside class="drawer-panel" data-drawer-panel role="dialog" aria-modal="true" aria-label={t("Explore the portfolio")}>
         <div class="drawer-head">
-          <span class="section-eyebrow">JAANEK KERMA / NAVIGATION</span>
-          <button class="drawer-close" type="button" data-drawer-close aria-label="Close navigation menu"><span aria-hidden="true">×</span> Close</button>
+          <span class="section-eyebrow">{t("JAANEK KERMA / NAVIGATION")}</span>
+          <button class="drawer-close" type="button" data-drawer-close aria-label={t("Close navigation menu")}><span aria-hidden="true">×</span> {t("Close")}</button>
         </div>
-        <nav class="drawer-navigation" aria-label="Expanded navigation">
-          <div class="drawer-group-label">EXPLORE / PORTFOLIO</div>
+        <nav class="drawer-navigation" aria-label={t("Expanded navigation")}>
+          <div class="drawer-group-label">{t("EXPLORE / PORTFOLIO")}</div>
           <div class="drawer-nav-branch">
             <div class="drawer-branch-header">
               <button
                 type="button"
                 class="drawer-submenu-toggle"
                 data-submenu-toggle
-                data-submenu-label="Homepage sections"
+                data-submenu-label={t("Homepage sections")}
+                data-expand-label={t("Expand Homepage sections")}
+                data-collapse-label={t("Collapse Homepage sections")}
                 aria-controls="drawer-home-sections"
                 aria-expanded="false"
-                aria-label="Expand Homepage sections"
+                aria-label={t("Expand Homepage sections")}
               ><span class="drawer-chevron" aria-hidden="true"></span></button>
-              <a class="drawer-primary-link" href={sitePath("")} aria-current={onHome ? 'page' : undefined}>
-                <span>Homepage</span><span aria-hidden="true">↗</span>
+              <a class="drawer-primary-link" href={localPath("")} aria-current={onHome ? 'page' : undefined}>
+                <span>{t("Homepage")}</span><span aria-hidden="true">↗</span>
               </a>
             </div>
-            <div id="drawer-home-sections" class="drawer-submenu" role="group" aria-label="Homepage sections" hidden>
-              <a href={sitePath("#intro")}>Introduction</a>
-              <a href={sitePath("#work")}>Featured projects</a>
-              <a href={sitePath("#expertise")}>Expertise</a>
-              <a href={sitePath("#about")}>About</a>
-              <a href={sitePath("#connect")}>Let's connect</a>
+            <div id="drawer-home-sections" class="drawer-submenu" role="group" aria-label={t("Homepage sections")} hidden>
+              <a href={localPath("#intro")}>{t("Introduction")}</a>
+              <a href={localPath("#work")}>{t("Featured projects")}</a>
+              <a href={localPath("#expertise")}>{t("Expertise")}</a>
+              <a href={localPath("#about")}>{t("About")}</a>
+              <a href={localPath("#connect")}>{t("Let's connect")}</a>
             </div>
           </div>
           <div class="drawer-nav-branch">
@@ -96,16 +112,19 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
                 type="button"
                 class="drawer-submenu-toggle"
                 data-submenu-toggle
-                data-submenu-label="Project pages"
+                data-submenu-label={t("Project pages")}
+                data-expand-label={t("Expand Project pages")}
+                data-collapse-label={t("Collapse Project pages")}
                 aria-controls="drawer-project-pages"
                 aria-expanded="false"
-                aria-label="Expand Project pages"
+                aria-label={t("Expand Project pages")}
               ><span class="drawer-chevron" aria-hidden="true"></span></button>
-              <a class="drawer-primary-link" href={sitePath("projects/")} aria-current={onProjects ? 'page' : undefined}>
-                <span>All projects</span><span aria-hidden="true">↗</span>
+              <a class="drawer-primary-link" href={localPath("projects/")} aria-current={onProjects ? 'page' : undefined}>
+                <span>{t("All projects")}</span><span aria-hidden="true">↗</span>
               </a>
             </div>
-            <div id="drawer-project-pages" class="drawer-submenu drawer-project-list" role="group" aria-label="Individual projects" hidden>
+            <div id="drawer-project-pages" class="drawer-submenu drawer-project-list" role="group" aria-label={t("Individual projects")} hidden>
+              {locale !== "en" && <p class="project-language-note">{t("Project details are currently available in English.")}</p>}
               {projects.map((project, index) => (
                 <a href={sitePath("projects/" + project.slug + "/")}>
                   <span class="drawer-project-index">{String(index + 1).padStart(2, "0")}</span>
@@ -115,29 +134,39 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
               ))}
             </div>
           </div>
-          <a class="drawer-primary-link drawer-standalone-link" href={sitePath("contact/")} aria-current={onContact ? 'page' : undefined}>
-            <span>Let's talk / Contact</span><span aria-hidden="true">↗</span>
+          <a class="drawer-primary-link drawer-standalone-link" href={localPath("contact/")} aria-current={onContact ? 'page' : undefined}>
+            <span>{t("Let's talk / Contact")}</span><span aria-hidden="true">↗</span>
           </a>
         </nav>
         <div class="drawer-foot">
-          <span>GAMES, SYSTEMS & SOFTWARE</span>
-          <a href={sitePath("contact/")}>Start a conversation <span aria-hidden="true">↗</span></a>
+          <span>{t("GAMES, SYSTEMS & SOFTWARE")}</span>
+          <a href={localPath("contact/")}>{t("Start a conversation")} <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
     </div>
     <main id="main-content"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="footer-mark" href={sitePath("")} aria-label="Back to homepage">JK<span>.</span></a>
-        <div class="footer-identity"><strong>Jaanek Kerma</strong><span>Game development & software engineering</span></div>
-        <div class="footer-socials" aria-label="Professional profiles">
+        <a class="footer-mark" href={localPath("")} aria-label={t("Back to homepage")}>JK<span>.</span></a>
+        <div class="footer-identity"><strong>Jaanek Kerma</strong><span>{t("Game development & software engineering")}</span></div>
+        <div class="footer-socials" aria-label={t("Professional profiles")}>
           <a href="https://github.com/Ruscemp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/jaanek-kerma-257383190/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href={sitePath("contact/")}>Contact ↗</a>
+          <a href={localPath("contact/")}>{t("Contact")} ↗</a>
         </div>
       </div>
-      <div class="shell footer-bottom"><span>© {new Date().getFullYear()} Jaanek Kerma</span><span>Built with Astro · Hosted on GitHub Pages</span></div>
+      <div class="shell footer-bottom"><span>© {new Date().getFullYear()} Jaanek Kerma</span><span>{t("Built with Astro · Hosted on GitHub Pages")}</span></div>
     </footer>
+    <style>
+      .language-switch { position: relative; flex: 0 0 auto; font-size: .79rem; }
+      .language-switch summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .25rem; padding: 8px; border: 1px solid var(--line-strong); border-radius: 4px; white-space: nowrap; color: var(--white); }
+      .language-switch summary::-webkit-details-marker { display: none; }
+      .language-switch nav { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; min-width: 130px; background: #202a32; border: 1px solid var(--line-strong); padding: 5px; box-shadow: 0 8px 20px #0006; }
+      .language-switch nav a { display: block; padding: 8px 10px; text-decoration: none; color: var(--white); }
+      .language-switch nav a:hover, .language-switch nav a:focus-visible, .language-switch nav a[aria-current] { color: var(--lime); }
+      .project-language-note { font-size: .78rem; color: var(--muted); margin: 0 0 8px; }
+      @media (max-width: 430px) { .language-switch summary { padding: 6px; } .language-switch summary > span:first-child { display: none; } }
+    </style>
     <script>
       const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-trigger]');
       const drawer = document.querySelector<HTMLElement>('[data-site-drawer]');
@@ -155,7 +184,7 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
         if (!content) return;
         content.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
-        button.setAttribute('aria-label', (open ? 'Collapse ' : 'Expand ') + (button.dataset.submenuLabel ?? 'submenu'));
+        button.setAttribute('aria-label', (open ? button.dataset.collapseLabel : button.dataset.expandLabel) ?? '');
       };
       submenuToggles.forEach((button) => {
         button.addEventListener('click', () => {
@@ -176,7 +205,7 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
         document.body.style.left = '';
         document.body.style.width = '';
         menuButton?.setAttribute('aria-expanded', 'false');
-        menuButton?.setAttribute('aria-label', 'Open navigation menu');
+        menuButton?.setAttribute('aria-label', menuButton.dataset.openLabel ?? '');
         // The site normally uses smooth scrolling for anchors, but closing the
         // overlay must restore the exact scroll position instantly.
         const root = document.documentElement;
@@ -199,7 +228,7 @@ const isPreview = import.meta.env.BASE_URL.includes('/preview/');
         document.body.classList.add('drawer-is-open');
         drawer.hidden = false;
         menuButton?.setAttribute('aria-expanded', 'true');
-        menuButton?.setAttribute('aria-label', 'Close navigation menu');
+        menuButton?.setAttribute('aria-label', menuButton.dataset.closeLabel ?? '');
         panel?.querySelector<HTMLElement>('.drawer-close')?.focus({ preventScroll: true });
       };
 
