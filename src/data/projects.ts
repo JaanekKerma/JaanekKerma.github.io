@@ -1,4 +1,4 @@
-export type ProjectVisual = 'fortune' | 'arena' | 'takstrid' | 'farmlore' | 'tictactoe' | 'frog';
+export type ProjectVisual = 'rumor' | 'fortune' | 'arena' | 'takstrid' | 'farmlore' | 'tictactoe' | 'frog';
 export type ProjectCategory = 'game' | 'software';
 
 export interface Project {
@@ -34,6 +34,67 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    "slug": "rumor-ruckus",
+    "title": "Rumor Ruckus",
+    "category": "game",
+    "visual": "rumor",
+    "eyebrow": "Simulation · Strategy · Game jam · 2026",
+    "timeframe": "Tiny Loop Jam 2026",
+    "role": "Solo creator & director · AI-assisted development",
+    "teamSize": 1,
+    "stack": [
+      "Unity",
+      "C#",
+      "Simulation",
+      "WebGL"
+    ],
+    "summary": "A fantasy village simulation in which changing one word in a rumor can transform the relationships and decisions of an entire community.",
+    "lead": "Change a single word, then watch a society react. A systemic gameplay experiment about the difference between what happened and what people believe.",
+    "context": "Created for Tiny Loop Jam 2026 under the theme Small Action, Big Change. As an unseen chaos spirit, the player investigates villagers, changes individual words in rumors and advances time to observe the resulting consequences. The browser-playable prototype was published on November 27, 2026.",
+    "challenge": "Build a coherent social simulation in which the player alters information rather than directly controlling residents. Keep causal consequences, public and private knowledge, and the evolving village understandable while supporting different settlement sizes.",
+    "systems": [
+      {
+        "title": "Rumor rewriting and knowledge",
+        "description": "A one-word rewrite changes the remembered rumor for its existing knowers without changing physical history. Investigation uncovers secrets; information availability and public knowledge determine what the player can inspect."
+      },
+      {
+        "title": "Emergent village simulation",
+        "description": "Residents have individual personalities, occupations, relationships, needs and goals. Their independent actions create social and economic consequences across settlements of 10–50 residents."
+      },
+      {
+        "title": "Simulation architecture and reproducibility",
+        "description": "A C# simulation core separates domain rules from Unity presentation. Seeded starting conditions support reproducible scenarios, and the weekly simulation advances independently of presentation playback speed."
+      },
+      {
+        "title": "Resource management and feedback",
+        "description": "The spirit gains energy from the impact of its interventions; growing action costs and the possibility of discovery encourage meaningful choices. A weekly report communicates public developments and energy changes."
+      },
+      {
+        "title": "Interface, persistence and localization",
+        "description": "The explorable village, resident and building inspectors, rumor workbench, tutorial and illustrated 27-article Almanac expose the simulation to the player. Browser-local save/continue and English, Swedish and Russian localization support repeat play."
+      },
+      {
+        "title": "Testing and release quality",
+        "description": "Development used modular integration, Git workflows, automated Unity EditMode and PlayMode tests, and WebGL packaging checks. The final acceptance process also included browser playthrough and save/continue validation."
+      }
+    ],
+    "notes": [
+      "Published as a playable game-jam prototype, not a commercial production release.",
+      "I established the concept, gameplay requirements, creative direction, development priorities and final acceptance decisions. Generative AI assisted programming, design, artwork, writing, localization, audio, testing and documentation.",
+      "The system illustration represents the gameplay concept; it is not an in-game screenshot.",
+      "Play the actual browser build and view the published screenshots on itch.io."
+    ],
+    "links": [
+      {
+        "label": "Play on itch.io",
+        "href": "https://ruscemp.itch.io/rumor-ruckus",
+        "primary": true
+      }
+    ],
+    "featured": true,
+    "detailed": true
+  },
   {
     slug: 'fortunes-gate',
     coverImage: 'media/fortunes-gate/cover.webp',
@@ -232,7 +293,7 @@ export const projects: Project[] = [
       'The game relies on sound for navigation and moment-to-moment feedback.',
     ],
     links: [],
-    featured: true,
+    featured: false,
   },
   {
     slug: 'grim-farmlore',

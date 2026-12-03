@@ -219,5 +219,21 @@ export const homeMessages: Messages = {
   "Let’s talk": {
     "sv": "Låt oss prata",
     "ru": "Давайте обсудим"
+  },
+  "RUMOR": {
+    "sv": "RYKTE",
+    "ru": "СЛУХ"
+  },
+  "SIM / SYSTEMS": {
+    "sv": "SIM / SYSTEM",
+    "ru": "СИМ / СИСТЕМЫ"
+  },
+  "Browse all": {
+    "sv": "Visa alla",
+    "ru": "Посмотреть все"
+  },
+  "projects": {
+    "sv": "projekt",
+    "ru": "проектов"
   }
 };

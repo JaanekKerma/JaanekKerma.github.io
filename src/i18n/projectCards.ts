@@ -1,6 +1,7 @@
 import type { Project } from '../data/projects';
 import type { Locale, Messages } from './locale';
 const summaries: Messages = {
+  "rumor-ruckus": { "sv": "En fantasybysimulering där ändringen av ett enda ord i ett rykte kan förändra relationer och beslut i ett helt samhälle.", "ru": "Симуляция фэнтезийной деревни, в которой изменение одного слова в слухе может изменить отношения и решения целого сообщества." },
   "fortunes-gate": {
     "sv": "Ett tredimensionellt strategispel där aritmetiska portar omvandlar annalkande fiender till ditt valda lyckotal.",
     "ru": "Трёхмерная стратегия, в которой арифметические ворота преобразуют приближающихся врагов в выбранное вами счастливое число."
@@ -27,6 +28,7 @@ const summaries: Messages = {
   }
 };
 export const timeframeMessages: Messages = {
+  "Tiny Loop Jam 2026": { "sv": "Tiny Loop Jam 2026", "ru": "Tiny Loop Jam 2026" },
   "Official Unity Game Jam 2026": {
     "sv": "Officiella Unity Game Jam 2026",
     "ru": "Официальный Unity Game Jam 2026"

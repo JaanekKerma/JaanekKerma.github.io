@@ -203,5 +203,13 @@ export const projectsMessages: Messages = {
   "Project details are currently available in English.": {
     "sv": "Projektsidorna finns för närvarande på engelska.",
     "ru": "Подробные страницы проектов пока доступны на английском."
+  },
+  "Simulation": {
+    "sv": "Simulering",
+    "ru": "Симуляция"
+  },
+  "Emergent Gameplay": {
+    "sv": "Emergent spelmekanik",
+    "ru": "Эмерджентный геймплей"
   }
 };

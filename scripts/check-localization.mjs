@@ -30,7 +30,7 @@ for (const lang of locales) {
       assert.ok(html.includes('href="' + base + localePath(lang, target) + '"'), label + ': missing localized navigation');
     }
     if (route === 'projects/') {
-      assert.equal((html.match(/<div\b[^>]*\bdata-project-item\b/g) ?? []).length, 6, label + ': gallery card count');
+      assert.equal((html.match(/<div\b[^>]*\bdata-project-item\b/g) ?? []).length, 7, label + ': gallery card count');
       for (const flag of ['data-project-search','data-collection-filter','data-tag-filter','data-results-count','data-clear-filters']) assert.ok(html.includes(flag), label + ': ' + flag);
     }
     if (route === 'contact/') {
@@ -39,10 +39,10 @@ for (const lang of locales) {
     }
   }
 }
-for (const slug of ['fortunes-gate','site-zero','takstrid','grim-farmlore','tic-tac-toe','ninja-frog-saga']) {
+for (const slug of ['rumor-ruckus','fortunes-gate','site-zero','takstrid','grim-farmlore','tic-tac-toe','ninja-frog-saga']) {
   const html = read('projects/' + slug);
   assert.ok(/<html[^>]*lang="en"/.test(html), slug + ': detail language changed');
   assert.ok(!html.includes('data-language-switch'), slug + ': detail selector should not imply translated content');
   for (const lang of ['sv','ru']) assert.ok(!existsSync(join('dist',lang,'projects',slug,'index.html')), slug + ': unexpected localized detail');
 }
-console.log('Localization verified: 9 general routes, 6 English project details, language links, gallery and contact form.');
+console.log('Localization verified: 9 general routes, 7 English project details, language links, gallery and contact form.');
