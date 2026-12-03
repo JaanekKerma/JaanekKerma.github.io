@@ -7,6 +7,7 @@ interface Props {
 }
 const { variant, large = false } = Astro.props;
 const labels: Record<VisualType, string> = {
+  rumor: 'Illustrative system diagram: a rumor changes one word, spreads through a village social network, and produces consequences',
   fortune: 'Abstract diagram of number entities flowing through arithmetic gates',
   arena: 'Abstract tactical arena diagram with targeting reticle',
   tictactoe: 'Stylized tic-tac-toe board floating in a starfield',
@@ -18,6 +19,37 @@ const labels: Record<VisualType, string> = {
 <div class={'project-visual visual-' + variant + (large ? ' visual-large' : '')} role="img" aria-label={labels[variant]}>
   <span class="visual-corner visual-corner--tl" aria-hidden="true"></span>
   <span class="visual-corner visual-corner--br" aria-hidden="true"></span>
+  {variant === 'rumor' && (
+    <>
+      <span class="visual-topline" aria-hidden="true">RR / SOCIAL_SIMULATION</span>
+      <svg class="visual-svg" viewBox="0 0 640 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <g stroke="#86C8B2" stroke-opacity=".18">
+          <circle cx="320" cy="205" r="152"/><circle cx="320" cy="205" r="112" stroke-dasharray="4 9"/>
+          <path d="M56 205H584M320 45V355"/>
+        </g>
+        <g stroke="#89B5A7" stroke-width="2" stroke-opacity=".7">
+          <path d="M320 196L150 113 105 232 205 302 320 196 470 103 548 216 445 303 320 196"/>
+          <path d="M150 113L205 302M470 103L445 303M105 232L320 196 548 216" stroke-dasharray="5 7"/>
+        </g>
+        <g fill="#203936" stroke="#99DCC2" stroke-width="2">
+          <circle cx="150" cy="113" r="27"/><circle cx="105" cy="232" r="25"/><circle cx="205" cy="302" r="26"/>
+          <circle cx="470" cy="103" r="27"/><circle cx="548" cy="216" r="25"/><circle cx="445" cy="303" r="26"/>
+        </g>
+        <g font-family="monospace" font-size="13" fill="#D6F1DF" text-anchor="middle">
+          <text x="150" y="118">01</text><text x="105" y="237">02</text><text x="205" y="307">03</text>
+          <text x="470" y="108">04</text><text x="548" y="221">05</text><text x="445" y="308">06</text>
+        </g>
+        <circle cx="320" cy="196" r="62" fill="#24332D" stroke="#F0CF85" stroke-width="2"/>
+        <circle cx="320" cy="196" r="49" stroke="#F0CF85" stroke-opacity=".45" stroke-dasharray="3 5"/>
+        <g font-family="monospace" text-anchor="middle">
+          <text x="320" y="185" fill="#F7E5B5" font-size="13" letter-spacing="2">REWRITE</text>
+          <text x="320" y="214" fill="#F7E5B5" font-size="25" font-weight="700">1 WORD</text>
+          <text x="320" y="365" fill="#C5DCCB" font-size="12" letter-spacing="2">ILLUSTRATIVE SYSTEM MAP</text>
+        </g>
+      </svg>
+      <span class="visual-bottomline" aria-hidden="true">INVESTIGATE → REWRITE → OBSERVE</span>
+    </>
+  )}
   {variant === 'fortune' && (
     <>
       <span class="visual-topline" aria-hidden="true">FG / CORE_SYSTEM</span>
