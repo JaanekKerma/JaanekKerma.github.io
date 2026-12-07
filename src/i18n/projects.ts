@@ -1,5 +1,8 @@
 import type { Messages } from './locale';
 export const projectsMessages: Messages = {
+  'Roguelite': { sv: 'Roguelite', ru: 'Roguelite' },
+  'In Development': { sv: 'Under utveckling', ru: 'В разработке' },
+  'Procedural Generation': { sv: 'Procedurgenerering', ru: 'Процедурная генерация' },
   "Projects — Jaanek Kerma": {
     "sv": "Projekt — Jaanek Kerma",
     "ru": "Проекты — Jaanek Kerma"

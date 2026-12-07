@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 const root = 'dist';
 const required = [
   'index.html', 'projects/index.html', 'contact/index.html',
+  'projects/6d/index.html',
   'projects/rumor-ruckus/index.html',
   'projects/fortunes-gate/index.html',
   'projects/site-zero/index.html',
@@ -65,6 +66,8 @@ if (existsSync(join(root, 'index.html'))) {
   if (home.includes('DEVELOPMENT PREVIEW')) failures.push('Preview marker present on production homepage');
 }
 
+const sixdHtml = readFileSync(join(root, 'projects/6d/index.html'), 'utf8');
+if (!sixdHtml.includes('Work in progress') || !sixdHtml.includes('not yet publicly available')) failures.push('6D status missing');
 const rumorHtml = readFileSync(join(root, 'projects/rumor-ruckus/index.html'), 'utf8');
 if (!rumorHtml.includes('https://ruscemp.itch.io/rumor-ruckus') || !rumorHtml.includes('AI-assisted development')) failures.push('Rumor Ruckus play link or AI disclosure missing');
 
@@ -80,4 +83,4 @@ for (const name of [
 }
 
 if (failures.length) throw new Error('Production validation failed:\n' + failures.join('\n'));
-console.log('Production output verified: 16 pages, safe links, no preview noindex, and locally available assets.');
+console.log('Production output verified: 17 pages, safe links, no preview noindex, and locally available assets.');

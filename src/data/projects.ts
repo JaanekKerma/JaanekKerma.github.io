@@ -1,4 +1,4 @@
-export type ProjectVisual = 'rumor' | 'fortune' | 'arena' | 'takstrid' | 'farmlore' | 'tictactoe' | 'frog';
+export type ProjectVisual = 'rumor' | 'fortune' | 'arena' | 'takstrid' | 'farmlore' | 'tictactoe' | 'frog' | 'sixd';
 export type ProjectCategory = 'game' | 'software';
 
 export interface Project {
@@ -34,6 +34,56 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    "slug": "6d",
+    "title": "6D",
+    "category": "game",
+    "visual": "sixd",
+    "eyebrow": "3D action roguelite · Game jam · In development",
+    "timeframe": "Wrapped Up 2026 · In development",
+    "role": "Creator & director · AI-assisted development",
+    "stack": [
+      "Unity",
+      "C#",
+      "Game Systems",
+      "Procedural Generation"
+    ],
+    "summary": "A top-down 3D delivery roguelite in which you plan interdimensional routes, manage a spatial backpack and survive bullet-hell encounters. In development.",
+    "lead": "Daring Department of Dubious Deliveries to Dangerous Dimensions. Six directions, infinite destinations and questionable guarantees.",
+    "context": "6D began during Wrapped Up 2026, a game jam themed around the magic of Christmas. The concept combines delivery contracts, inventory decisions and action combat with a persistent company headquarters. An integrated internal prototype exists; development continues and the game is not yet publicly available.",
+    "challenge": "Connect logistics and combat so that the same items, routes and decisions matter across an expedition. Keep item ownership, contract state and recovery consistent between rooms, expeditions and save/load, while allowing new mechanics to be added incrementally.",
+    "systems": [
+      {
+        "title": "Routes, contracts and exploration",
+        "description": "The internal prototype connects seeded rooms, customer destinations and extraction points. Contract selection and route planning at headquarters give expeditions a purpose beyond combat."
+      },
+      {
+        "title": "Spatial inventory and combat",
+        "description": "A grid-based backpack and equipment slots share item identity with delivery contracts. Opening and borrowing cargo can modify combat, creating a trade-off between immediate survival and successful delivery."
+      },
+      {
+        "title": "Persistent consequences and recovery",
+        "description": "Skipped obligations can produce persistent incidents. Emergency extraction can leave items behind; a later expedition can recover the original item through a designated elite encounter. The prototype preserves item identity and custody across saves."
+      },
+      {
+        "title": "Headquarters and campaign state",
+        "description": "The internal build includes an interactive headquarters, campaign launch and return, checkpoint persistence, contracts, recovery records and seasonal decorations. Progression and content are still evolving."
+      },
+      {
+        "title": "Engineering and quality assurance",
+        "description": "I set the gameplay direction, define requirements, review implementation and playtest milestones. Development uses AI-assisted workstreams with isolated Git branches, explicit integration boundaries and automated Unity EditMode and PlayMode tests. An earlier integrated prototype passed both suites and a Windows development-build diagnostic."
+      }
+    ],
+    "notes": [
+      "Work in progress. This page describes the design and verified internal prototype, not a released game or a promise of final features.",
+      "I direct the project and make the design and acceptance decisions; generative AI assists implementation, design, testing and documentation.",
+      "The diagram is a conceptual illustration of the gameplay loop, not an in-game screenshot.",
+      "Source code is not public; screenshots, a gameplay video and a playable release can be added when ready."
+    ],
+    "links": [],
+    "featured": false,
+    "detailed": true
+  },
   {
     "slug": "rumor-ruckus",
     "title": "Rumor Ruckus",

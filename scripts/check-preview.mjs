@@ -6,6 +6,7 @@ const required = [
   'index.html',
   'projects/index.html',
   'contact/index.html',
+  'projects/6d/index.html',
   'projects/rumor-ruckus/index.html',
   'projects/fortunes-gate/index.html',
   'projects/site-zero/index.html',
@@ -75,6 +76,8 @@ for (const name of ["Takstrid","Grim Farmlore","Tic Tac Toe","Ninja Frog Adventu
   if (featured.includes(name)) broken.push('Unexpected homepage feature '+name);
 }
 if (!homepage.includes('hero-visual-footer" href="/preview/projects/rumor-ruckus/"')) broken.push('Rumor Ruckus flagship link missing');
+const sixdHtml = readFileSync(join(root, 'projects/6d/index.html'), 'utf8');
+if (!sixdHtml.includes('Work in progress') || !sixdHtml.includes('not yet publicly available') || !homepage.includes('/preview/projects/6d/')) broken.push('6D status or homepage link missing');
 const rumorHtml = readFileSync(join(root, 'projects/rumor-ruckus/index.html'), 'utf8');
 if (!rumorHtml.includes('https://ruscemp.itch.io/rumor-ruckus') || !rumorHtml.includes('AI-assisted development')) broken.push('Rumor Ruckus play link or AI disclosure missing');
 if (!contact.includes('name="message"') || !contact.includes('name="email"') || !contact.includes('formsubmit.co/')) {
@@ -137,8 +140,8 @@ for (const requiredText of [
 for (const expectedLabel of ['Solo', 'Team', 'Unity', 'Unreal', 'FPS', 'First Person']) {
   if (!indexHtml.includes('>' + expectedLabel + '<')) broken.push('Project filter missing tag: ' + expectedLabel);
 }
-if ((indexHtml.match(/<div\b[^>]*\bdata-project-item\b/g) ?? []).length !== 7) {
-  broken.push('Expected seven searchable project cards');
+if ((indexHtml.match(/<div\b[^>]*\bdata-project-item\b/g) ?? []).length !== 8) {
+  broken.push('Expected eight searchable project cards');
 }
 
 
@@ -154,8 +157,8 @@ if (indexHtml.includes('project-discovery-card-tags')) {
   broken.push('External project tag strip must not be rendered');
 }
 const searchCards = indexHtml.match(/<article class="project-card[^"]*">[\s\S]*?<\/article>/g) ?? [];
-if (searchCards.length !== 7 || searchCards.some((card) => !card.includes('class="tag-row"'))) {
-  broken.push('All seven projects must render tags inside their own cards');
+if (searchCards.length !== 8 || searchCards.some((card) => !card.includes('class="tag-row"'))) {
+  broken.push('All eight projects must render tags inside their own cards');
 }
 const startFeatured = homepage.indexOf('id="work"');
 if (startFeatured < 0 || homepage.slice(0, startFeatured).includes('id="work" class="section-block')) {

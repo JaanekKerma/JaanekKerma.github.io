@@ -1,6 +1,7 @@
 import type { Project } from '../data/projects';
 import type { Locale, Messages } from './locale';
 const summaries: Messages = {
+  '6d': { sv: 'Ett tredimensionellt leveransroguelite med vy ovanifrån, där du planerar rutter mellan dimensioner, hanterar en ryggsäck med begränsat utrymme och överlever intensiva projektilstrider. Under utveckling.', ru: 'Трёхмерная игра в жанре roguelite с видом сверху: планируйте маршруты между измерениями, распределяйте предметы в рюкзаке и выживайте в боях с множеством снарядов. В разработке.' },
   "rumor-ruckus": { "sv": "En fantasybysimulering där ändringen av ett enda ord i ett rykte kan förändra relationer och beslut i ett helt samhälle.", "ru": "Симуляция фэнтезийной деревни, в которой изменение одного слова в слухе может изменить отношения и решения целого сообщества." },
   "fortunes-gate": {
     "sv": "Ett tredimensionellt strategispel där aritmetiska portar omvandlar annalkande fiender till ditt valda lyckotal.",
@@ -28,6 +29,7 @@ const summaries: Messages = {
   }
 };
 export const timeframeMessages: Messages = {
+  'Wrapped Up 2026 · In development': { sv: 'Wrapped Up 2026 · Under utveckling', ru: 'Wrapped Up 2026 · В разработке' },
   "Tiny Loop Jam 2026": { "sv": "Tiny Loop Jam 2026", "ru": "Tiny Loop Jam 2026" },
   "Official Unity Game Jam 2026": {
     "sv": "Officiella Unity Game Jam 2026",

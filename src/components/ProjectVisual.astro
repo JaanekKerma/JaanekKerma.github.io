@@ -3,6 +3,7 @@ import type { ProjectVisual as VisualType } from '../data/projects';
 
 import type { Locale, Messages } from '../i18n/locale';
 const localizedLabels: Messages = {
+  sixd: { sv: 'Konceptuell illustration av leveransrutter, ryggsäck och strid mellan dimensioner', ru: 'Концептуальная схема маршрутов доставки, рюкзака и боя между измерениями' },
   "rumor": { "sv": "Illustrativ systemkarta: ett ord i ett rykte ändras, ryktet sprids genom byns sociala nätverk och får konsekvenser", "ru": "Схема системы: одно слово в слухе меняется, слух распространяется по социальной сети деревни и вызывает последствия" },
   "fortune": {
     "sv": "Abstrakt diagram över talenheter som passerar aritmetiska portar",
@@ -37,6 +38,7 @@ interface Props {
 }
 const { variant, large = false, locale = 'en' } = Astro.props;
 const labels: Record<VisualType, string> = {
+  sixd: 'Conceptual illustration of interdimensional delivery routes, a spatial backpack and combat',
   rumor: 'Illustrative system diagram: a rumor changes one word, spreads through a village social network, and produces consequences',
   fortune: 'Abstract diagram of number entities flowing through arithmetic gates',
   arena: 'Abstract tactical arena diagram with targeting reticle',
@@ -49,6 +51,23 @@ const labels: Record<VisualType, string> = {
 <div class={'project-visual visual-' + variant + (large ? ' visual-large' : '')} role="img" aria-label={(locale === 'en' ? undefined : localizedLabels[variant]?.[locale]) ?? labels[variant]}>
   <span class="visual-corner visual-corner--tl" aria-hidden="true"></span>
   <span class="visual-corner visual-corner--br" aria-hidden="true"></span>
+  {variant === 'sixd' && (
+    <>
+      <span class="visual-topline" aria-hidden="true">6D / DELIVERY_NETWORK</span>
+      <svg class="visual-svg" viewBox="0 0 640 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <g stroke="#91D6CB" opacity=".22"><circle cx="320" cy="199" r="151"/><circle cx="320" cy="199" r="112" stroke-dasharray="4 8"/><path d="M75 199H565M320 45V353"/></g>
+        <g stroke="#87C2D5" stroke-width="2" stroke-dasharray="6 7"><path d="M320 108L180 125 106 250 254 310 320 199 480 115 544 253 391 310 320 199"/><path d="M180 125L320 199 480 115M106 250L254 310M544 253L391 310"/></g>
+        <g fill="#203B46" stroke="#88C6D9" stroke-width="2"><circle cx="180" cy="125" r="24"/><circle cx="106" cy="250" r="22"/><circle cx="254" cy="310" r="22"/><circle cx="480" cy="115" r="24"/><circle cx="544" cy="253" r="22"/><circle cx="391" cy="310" r="22"/></g>
+        <g fill="#BCE9D9"><circle cx="180" cy="125" r="5"/><circle cx="106" cy="250" r="5"/><circle cx="254" cy="310" r="5"/><circle cx="480" cy="115" r="5"/><circle cx="544" cy="253" r="5"/><circle cx="391" cy="310" r="5"/></g>
+        <rect x="272" y="146" width="96" height="106" rx="8" fill="#162831" stroke="#B7E77B" stroke-width="2"/>
+        <g stroke="#62918D" opacity=".8"><path d="M288 162H352V236H288Z M304 162V236 M320 162V236 M336 162V236 M288 180.5H352 M288 199H352 M288 217.5H352"/></g>
+        <rect x="289" y="163" width="30" height="36" rx="2" fill="#A4D66E" opacity=".9"/><rect x="321" y="200" width="30" height="17" rx="2" fill="#D6A75F"/><rect x="289" y="219" width="14" height="16" rx="2" fill="#8CC9D5"/>
+        <g fill="#F0B17D"><circle cx="435" cy="202" r="4"/><circle cx="453" cy="218" r="4"/><circle cx="471" cy="234" r="4"/><circle cx="202" cy="197" r="4"/><circle cx="220" cy="213" r="4"/></g>
+        <g font-family="monospace" font-size="12" text-anchor="middle" fill="#C5E5DC"><text x="320" y="132">CARGO</text><text x="180" y="91">HQ</text><text x="480" y="80">DESTINATION</text><text x="391" y="348">EXTRACT</text></g>
+      </svg>
+      <span class="visual-bottomline" aria-hidden="true">PLAN → PACK → DELIVER → EXTRACT</span>
+    </>
+  )}
   {variant === 'rumor' && (
     <>
       <span class="visual-topline" aria-hidden="true">RR / SOCIAL_SIMULATION</span>

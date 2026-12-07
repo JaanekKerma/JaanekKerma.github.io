@@ -96,6 +96,7 @@ p { line-height: 1.72; }
 .project-visual::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 31px 31px; opacity: .6; }
 .project-visual::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, rgba(6,10,17,.40)); }
 .visual-large { min-height: 340px; }
+.visual-sixd { background: radial-gradient(ellipse at 50% 50%, #304e54 0%, #233840 40%, #121d28 86%); }
 .visual-rumor { background: radial-gradient(ellipse at 48% 54%, #324B42 0%, #233A35 35%, #121D23 85%); }
 .visual-fortune { background: radial-gradient(ellipse at 48% 54%, #384161 0%, #232a47 35%, #12192a 85%); }
 .visual-arena { background: radial-gradient(ellipse at 52% 58%, #34465b, #172230 82%); }

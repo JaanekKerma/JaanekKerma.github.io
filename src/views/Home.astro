@@ -63,6 +63,7 @@ const moreProjectCount = projects.length - featuredProjects.length;
       {secondaryFeatures.map((project, index) => <ProjectCard locale={locale} project={project} index={index + 1} />)}
       <div class="home-project-more">
         <span class="section-eyebrow">{t("THE COMPLETE COLLECTION")}</span>
+        <a class="text-link" href={sitePath("projects/6d/")}>{t("6D — in development")} <span aria-hidden="true">↗</span></a>
         <p>{moreProjectCount} {t("more game projects, from early experiments to completed university work.")}</p>
         <a class="text-link" href={localPath("projects/")}>{t("Browse all")} {projects.length} {t("projects")} <span aria-hidden="true">↗</span></a>
       </div>
