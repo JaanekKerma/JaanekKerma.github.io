@@ -41,10 +41,7 @@ export const homeMessages: Messages = {
     "sv": "Jag heter",
     "ru": "Я"
   },
-  "— a programmer with experience in C# software development and game projects. I like turning complicated problems into systems that feel intuitive to use.": {
-    "sv": "— programmerare med erfarenhet av mjukvaruutveckling i C# och spelprojekt. Jag tycker om att omvandla komplexa problem till intuitiva system.",
-    "ru": "— программист с опытом разработки ПО на C# и игровых проектов. Мне нравится превращать сложные задачи в интуитивно понятные системы."
-  },
+  ", a C#/.NET developer with over three years of professional programming experience. I also develop games in Unity and enjoy working on gameplay mechanics and interconnected systems.": { sv: ", C#/.NET-utvecklare med över tre års yrkeserfarenhet. Jag utvecklar också spel i Unity och tycker särskilt om att arbeta med spelmekanik och sammanlänkade spelsystem.", ru: ", разработчик на C#/.NET с опытом профессиональной работы более трёх лет. Я также разрабатываю игры на Unity и особенно люблю работать над игровыми механиками и взаимосвязанными системами." },
   "Explore my work": {
     "sv": "Utforska mina projekt",
     "ru": "Посмотреть мои работы"
@@ -73,34 +70,16 @@ export const homeMessages: Messages = {
     "sv": "01 — 03 / UTVALDA PROJEKT",
     "ru": "01 — 03 / ИЗБРАННЫЕ ПРОЕКТЫ"
   },
-  "THINK IN SYSTEMS": {
-    "sv": "TÄNK I SYSTEM",
-    "ru": "МЫСЛИ СИСТЕМНО"
-  },
-  "BUILD WITH PURPOSE": {
-    "sv": "BYGG MED ETT SYFTE",
-    "ru": "СОЗДАВАЙ С ЦЕЛЬЮ"
-  },
-  "ITERATE THROUGH PLAY": {
-    "sv": "ITERERA GENOM SPEL",
-    "ru": "УЛУЧШАЙ ЧЕРЕЗ ИГРУ"
-  },
+  "GAMEPLAY PROGRAMMING": { sv: "SPELPROGRAMMERING", ru: "ПРОГРАММИРОВАНИЕ ИГР" },
+  "C#/.NET DEVELOPMENT": { sv: "C#/.NET-UTVECKLING", ru: "РАЗРАБОТКА НА C#/.NET" },
+  "TESTING & DEBUGGING": { sv: "TESTNING OCH FELSÖKNING", ru: "ТЕСТИРОВАНИЕ И ОТЛАДКА" },
   "01 / SELECTED WORK": {
     "sv": "01 / UTVALDA PROJEKT",
     "ru": "01 / ИЗБРАННЫЕ РАБОТЫ"
   },
-  "Projects worth": {
-    "sv": "Projekt värda att",
-    "ru": "Проекты, которые стоит"
-  },
-  "exploring.": {
-    "sv": "utforska.",
-    "ru": "изучить."
-  },
-  "Selected game projects with the programming decisions and technical work behind each experience brought forward.": {
-    "sv": "Utvalda spelprojekt med fokus på programmeringsbesluten och det tekniska arbetet bakom varje upplevelse.",
-    "ru": "Избранные игровые проекты с акцентом на программные решения и техническую работу, стоящие за каждым из них."
-  },
+  "Selected": { sv: "Utvalda", ru: "Избранные" },
+  "projects.": { sv: "projekt.", ru: "проекты." },
+  "Some of my game projects, with explanations of what I worked on and how the mechanics work.": { sv: "Några av mina spelprojekt, med beskrivningar av vad jag arbetade med och hur spelmekaniken fungerar.", ru: "Некоторые из моих игровых проектов с описанием моей работы и игровых механик." },
   "View all projects": {
     "sv": "Visa alla projekt",
     "ru": "Все проекты"
@@ -125,42 +104,24 @@ export const homeMessages: Messages = {
     "sv": "02 / MIN VERKTYGSLÅDA",
     "ru": "02 / МОИ ИНСТРУМЕНТЫ"
   },
-  "Where code meets": {
-    "sv": "Där kod möter",
-    "ru": "Где код встречается с"
-  },
-  "craft.": {
-    "sv": "hantverk.",
-    "ru": "мастерством."
-  },
-  "From gameplay rules to useful interfaces, I focus on readable code and systems that have a clear job to do.": {
-    "sv": "Från spelregler till användbara gränssnitt fokuserar jag på läsbar kod och system med tydliga uppgifter.",
-    "ru": "От игровых правил до удобных интерфейсов — я уделяю внимание читаемому коду и системам с ясным назначением."
-  },
+  "My technical": { sv: "Min tekniska", ru: "Мой технический" },
+  "experience": { sv: "erfarenhet", ru: "опыт" },
+  "Technologies I have used at work, during my studies and in personal projects.": { sv: "Tekniker som jag har använt i arbetet, under studierna och i egna projekt.", ru: "Технологии, которыми я пользовался на работе, во время учёбы и в личных проектах." },
   "Gameplay & systems": {
     "sv": "Spelmekanik och system",
     "ru": "Игровая механика и системы"
   },
-  "Rules, player interaction, progression, and the logic that connects them.": {
-    "sv": "Regler, spelarinteraktion, progression och logiken som binder samman dem.",
-    "ru": "Правила, взаимодействие с игроком, прогрессия и объединяющая их логика."
-  },
+  "Gameplay rules, inventory, simulation and player interaction in game projects.": { sv: "Spelregler, inventariesystem, simulering och spelarinteraktion i spelprojekt.", ru: "Игровые правила, инвентарь, симуляция и взаимодействие игрока в игровых проектах." },
   "Software engineering": {
     "sv": "Mjukvaruutveckling",
     "ru": "Разработка ПО"
   },
-  "Object-oriented design, maintainable applications, and engineering beyond games.": {
-    "sv": "Objektorienterad design, underhållbara applikationer och utveckling även utanför spel.",
-    "ru": "Объектно-ориентированное проектирование, поддерживаемые приложения и разработка за пределами игровой сферы."
-  },
+  "C#/.NET application development, debugging, database logic and testing. Java and C++ from my studies.": { sv: "Applikationsutveckling i C#/.NET, felsökning, databaslogik och testning. Java och C++ från mina studier.", ru: "Разработка приложений на C#/.NET, отладка, работа с базами данных и тестирование. Java и C++ изучал во время учёбы." },
   "Experimentation": {
     "sv": "Experimenterande",
     "ru": "Эксперименты"
   },
-  "Prototyping systems, exploring interaction design, and learning through iteration.": {
-    "sv": "Prototyputveckling, utforskning av interaktionsdesign och lärande genom iteration.",
-    "ru": "Прототипирование систем, изучение дизайна взаимодействия и обучение через итерации."
-  },
+  "Game jam prototypes, interface design and AI-assisted development workflows.": { sv: "Speljamprototyper, gränssnittsdesign och utveckling med stöd av AI.", ru: "Прототипы для игровых джемов, разработка интерфейсов и работа с ИИ-инструментами." },
   "PROTOTYPING": {
     "sv": "PROTOTYPUTVECKLING",
     "ru": "ПРОТОТИПИРОВАНИЕ"
@@ -173,22 +134,10 @@ export const homeMessages: Messages = {
     "sv": "03 / BAKOM KODEN",
     "ru": "03 / ЗА КОДОМ"
   },
-  "Curiosity is the": {
-    "sv": "Nyfikenhet är",
-    "ru": "Любопытство —"
-  },
-  "starting point.": {
-    "sv": "utgångspunkten.",
-    "ru": "отправная точка."
-  },
-  "My background combines C# programming work with Game Development studies at Stockholm University. I enjoy exploring how thoughtful engineering can make complex systems easier to understand, whether that's a game mechanic, a desktop tool, or an adaptive interface.": {
-    "sv": "Min bakgrund kombinerar programmeringsarbete i C# med studier i datorspelsutveckling vid Stockholms universitet. Jag utforskar gärna hur genomtänkt utveckling kan göra komplexa system lättare att förstå, oavsett om det gäller en spelmekanik, ett skrivbordsverktyg eller ett adaptivt gränssnitt.",
-    "ru": "Мой опыт сочетает работу с C# и обучение разработке игр в Стокгольмском университете. Мне интересно, как продуманные инженерные решения упрощают понимание сложных систем — от игровых механик до настольных инструментов и адаптивных интерфейсов."
-  },
-  "I'm interested in roles where I can keep learning, collaborate on meaningful problems, and contribute clean, dependable code.": {
-    "sv": "Jag är intresserad av roller där jag kan fortsätta lära mig, samarbeta kring meningsfulla problem och bidra med ren, tillförlitlig kod.",
-    "ru": "Меня интересуют роли, позволяющие продолжать учиться, совместно решать значимые задачи и создавать чистый, надёжный код."
-  },
+  "About": { sv: "Om", ru: "О" },
+  "me": { sv: "mig", ru: "себе" },
+  "Since 2023, my professional work has included rebuilding an older C#/.NET application from documentation and expected behaviour, as well as maintenance and debugging. I studied computer game development at Stockholm University and have a background in Java development.": { sv: "Sedan 2023 har jag bland annat byggt om en äldre C#/.NET-applikation utifrån dokumentation och förväntat beteende, samt arbetat med underhåll och felsökning. Jag har studerat datorspelsutveckling vid Stockholms universitet och har även en bakgrund inom Javautveckling.", ru: "С 2023 года моя работа включает переработку старого приложения на C#/.NET по документации и ожидаемому поведению, а также поддержку и отладку. Я изучал разработку игр в Стокгольмском университете и ранее обучался разработке на Java." },
+  "I'm looking to move into the games industry, especially gameplay and systems programming. I'm also open to software development and testing roles.": { sv: "Jag söker mig till spelbranschen, särskilt inom spelmekanik och spelsystem. Jag är också öppen för roller inom mjukvaruutveckling och testning.", ru: "Я хочу работать в игровой индустрии, особенно над игровыми механиками и системами. Также рассматриваю вакансии в разработке ПО и тестировании." },
   "Explore GitHub ↗": {
     "sv": "Utforska GitHub ↗",
     "ru": "Посмотреть GitHub ↗"
@@ -201,22 +150,13 @@ export const homeMessages: Messages = {
     "sv": "04 / KONTAKT",
     "ru": "04 / СВЯЗАТЬСЯ"
   },
-  "Have a problem": {
-    "sv": "Har du ett problem",
-    "ru": "Есть задача"
-  },
+  "Get in": { sv: "Kontakta", ru: "Связаться" },
   "worth": {
     "sv": "värt att",
     "ru": "которую стоит"
   },
-  "solving?": {
-    "sv": "lösa?",
-    "ru": "решить?"
-  },
-  "I'm interested in programming roles across games, software, and testing. I'd love to hear about what you're building.": {
-    "sv": "Jag är intresserad av programmeringsroller inom spel, mjukvara och testning. Jag hör gärna mer om vad ni utvecklar.",
-    "ru": "Меня интересуют вакансии в игровой разработке, разработке ПО и тестировании. Буду рад узнать, над чем вы работаете."
-  },
+  "touch": { sv: "mig", ru: "со мной" },
+  "If you have a programming or testing opportunity, feel free to contact me.": { sv: "Hör gärna av dig om du har en möjlighet inom programmering eller testning.", ru: "Если у вас есть предложение по программированию или тестированию, свяжитесь со мной." },
   "Let’s talk": {
     "sv": "Låt oss prata",
     "ru": "Давайте обсудим"

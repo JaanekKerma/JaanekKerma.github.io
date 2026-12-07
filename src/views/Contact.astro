@@ -27,8 +27,8 @@ const fallbackSuccess = new URL(localPath('contact/?submitted=1'), Astro.site).h
     </nav>
     <div class="contact-page-intro">
       <span class="section-eyebrow">{t("04 / CONTACT")}</span>
-      <h1 id="contact-page-title">{t("Let's build")}<br /><em>{t("something good.")}</em></h1>
-      <p>{t("Have an opportunity, a technical challenge, or an interesting idea? I'm interested in programming roles across game development, general software and testing.")}</p>
+      <h1 id="contact-page-title"><em>{t("Contact me")}</em></h1>
+      <p>{t("I'm interested in roles in game programming, software development and testing.")}</p>
     </div>
   </section>
 
@@ -36,8 +36,8 @@ const fallbackSuccess = new URL(localPath('contact/?submitted=1'), Astro.site).h
     <div id="contact-details" class="contact-details">
       <div class="contact-details-intro">
         <span class="section-eyebrow">{t("GET IN TOUCH / DIRECT")}</span>
-        <h2>{t("Find me here")}<span class="contact-dot">.</span></h2>
-        <p>{t("Prefer to reach out directly? You can contact me through email or phone, or connect through my professional profiles.")}</p>
+        <h2>{t("Contact details")}<span class="contact-dot">.</span></h2>
+        <p>{t("You can reach me by email, phone or LinkedIn.")}</p>
       </div>
       <div class="contact-methods">
         <div class="contact-method">
@@ -63,7 +63,7 @@ const fallbackSuccess = new URL(localPath('contact/?submitted=1'), Astro.site).h
     <div id="send-message" class="contact-form-panel">
       <div class="form-panel-topline"><span>{t("MESSAGE / 001")}</span><span class="online-dot" aria-hidden="true"></span></div>
       <h2>{t("Send a message.")}</h2>
-      <p class="contact-form-description">{t("Use this form to send a message to my email inbox. You can also reach me directly using the details beside the form.")}</p>
+      <p class="contact-form-description">{t("This form sends your message to my email address.")}</p>
       <form
         id="portfolio-contact-form"
         class="contact-form"

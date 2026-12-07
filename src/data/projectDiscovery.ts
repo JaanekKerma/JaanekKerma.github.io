@@ -48,7 +48,7 @@ export const projectCollections = [
   {
     id: 'game-jam' as const,
     label: 'Game Jam',
-    description: 'Time-boxed experiments focused on new mechanics, fast iteration and playable systems.',
+    description: 'Games I started during game jams, including prototypes still in development.',
   },
   {
     id: 'university' as const,

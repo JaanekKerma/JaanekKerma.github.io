@@ -28,7 +28,7 @@ const moreProjectCount = projects.length - featuredProjects.length;
       <div class="eyebrow"><span class="eyebrow-line"></span> {t("C# DEVELOPER / GAME SYSTEMS / SOFTWARE")}</div>
       <h1 id="hero-title">{t("Building systems.")}<br /><span class="headline-outline">{t("Making them")}</span> <span class="headline-accent">{t("playable.")}</span></h1>
       <p class="hero-description">
-        {t("I'm")} <strong>Jaanek Kerma</strong> {t("— a programmer with experience in C# software development and game projects. I like turning complicated problems into systems that feel intuitive to use.")}
+        {t("I'm")} <strong>Jaanek Kerma</strong>{t(", a C#/.NET developer with over three years of professional programming experience. I also develop games in Unity and enjoy working on gameplay mechanics and interconnected systems.")}
       </p>
       <div class="hero-actions">
         <a class="button button-primary" href="#work">{t("Explore my work")} <span aria-hidden="true">↗</span></a>
@@ -49,12 +49,12 @@ const moreProjectCount = projects.length - featuredProjects.length;
     <div class="hero-index" aria-hidden="true">{t("01 — 03 / FEATURED PROJECTS")}</div>
   </section>
 
-  <div class="full-rule"><div class="shell rule-inner"><span>{t("THINK IN SYSTEMS")}</span><span class="rule-diamond">◇</span><span>{t("BUILD WITH PURPOSE")}</span><span class="rule-diamond">◇</span><span>{t("ITERATE THROUGH PLAY")}</span></div></div>
+  <div class="full-rule"><div class="shell rule-inner"><span>{t("GAMEPLAY PROGRAMMING")}</span><span class="rule-diamond">◇</span><span>{t("C#/.NET DEVELOPMENT")}</span><span class="rule-diamond">◇</span><span>{t("TESTING & DEBUGGING")}</span></div></div>
 
   <section class="section-block shell" aria-labelledby="work-title">
     <div id="work" class="section-heading">
-      <div><div class="section-eyebrow">{t("01 / SELECTED WORK")}</div><h2 id="work-title">{t("Projects worth")} <em>{t("exploring.")}</em></h2></div>
-      <div class="section-heading-aside"><p>{t("Selected game projects with the programming decisions and technical work behind each experience brought forward.")}</p><a class="text-link" href={localPath("projects/")}>{t("View all projects")} <span aria-hidden="true">↗</span></a></div>
+      <div><div class="section-eyebrow">{t("01 / SELECTED WORK")}</div><h2 id="work-title">{t("Selected")} <em>{t("projects.")}</em></h2></div>
+      <div class="section-heading-aside"><p>{t("Some of my game projects, with explanations of what I worked on and how the mechanics work.")}</p><a class="text-link" href={localPath("projects/")}>{t("View all projects")} <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="home-project-spotlight">
       {mainFeature && <ProjectCard locale={locale} project={mainFeature} index={0} prominent />}
@@ -75,13 +75,13 @@ const moreProjectCount = projects.length - featuredProjects.length;
   <section id="expertise" class="expertise-zone" aria-labelledby="expertise-title">
     <div class="shell">
       <div class="section-heading section-heading--compact">
-        <div><div class="section-eyebrow">{t("02 / MY TOOLBOX")}</div><h2 id="expertise-title">{t("Where code meets")} <em>{t("craft.")}</em></h2></div>
-        <p>{t("From gameplay rules to useful interfaces, I focus on readable code and systems that have a clear job to do.")}</p>
+        <div><div class="section-eyebrow">{t("02 / MY TOOLBOX")}</div><h2 id="expertise-title">{t("My technical")} <em>{t("experience")}</em></h2></div>
+        <p>{t("Technologies I have used at work, during my studies and in personal projects.")}</p>
       </div>
       <div class="expertise-grid">
-        <div class="expertise-item"><span class="expertise-number">/01</span><span class="expertise-icon" aria-hidden="true">⌘</span><h3>{t("Gameplay & systems")}</h3><p>{t("Rules, player interaction, progression, and the logic that connects them.")}</p><div class="expertise-tags">UNITY <span>·</span> C# <span>·</span> UNREAL</div></div>
-        <div class="expertise-item"><span class="expertise-number">/02</span><span class="expertise-icon" aria-hidden="true">⌁</span><h3>{t("Software engineering")}</h3><p>{t("Object-oriented design, maintainable applications, and engineering beyond games.")}</p><div class="expertise-tags">C# <span>·</span> JAVA <span>·</span> C++</div></div>
-        <div class="expertise-item"><span class="expertise-number">/03</span><span class="expertise-icon" aria-hidden="true">⟡</span><h3>{t("Experimentation")}</h3><p>{t("Prototyping systems, exploring interaction design, and learning through iteration.")}</p><div class="expertise-tags">{t("PROTOTYPING")} <span>·</span> UX <span>·</span> {t("AI TOOLS")}</div></div>
+        <div class="expertise-item"><span class="expertise-number">/01</span><span class="expertise-icon" aria-hidden="true">⌘</span><h3>{t("Gameplay & systems")}</h3><p>{t("Gameplay rules, inventory, simulation and player interaction in game projects.")}</p><div class="expertise-tags">UNITY <span>·</span> C# <span>·</span> UNREAL</div></div>
+        <div class="expertise-item"><span class="expertise-number">/02</span><span class="expertise-icon" aria-hidden="true">⌁</span><h3>{t("Software engineering")}</h3><p>{t("C#/.NET application development, debugging, database logic and testing. Java and C++ from my studies.")}</p><div class="expertise-tags">C# <span>·</span> JAVA <span>·</span> C++</div></div>
+        <div class="expertise-item"><span class="expertise-number">/03</span><span class="expertise-icon" aria-hidden="true">⟡</span><h3>{t("Experimentation")}</h3><p>{t("Game jam prototypes, interface design and AI-assisted development workflows.")}</p><div class="expertise-tags">{t("PROTOTYPING")} <span>·</span> UX <span>·</span> {t("AI TOOLS")}</div></div>
       </div>
     </div>
   </section>
@@ -89,9 +89,9 @@ const moreProjectCount = projects.length - featuredProjects.length;
   <section id="about" class="about-zone" aria-labelledby="about-title">
     <div class="about-label"><span class="section-eyebrow">{t("03 / BEHIND THE CODE")}</span><span class="about-flourish" aria-hidden="true">✳</span></div>
     <div class="about-copy">
-      <h2 id="about-title">{t("Curiosity is the")} <em>{t("starting point.")}</em></h2>
-      <p>{t("My background combines C# programming work with Game Development studies at Stockholm University. I enjoy exploring how thoughtful engineering can make complex systems easier to understand, whether that's a game mechanic, a desktop tool, or an adaptive interface.")}</p>
-      <p>{t("I'm interested in roles where I can keep learning, collaborate on meaningful problems, and contribute clean, dependable code.")}</p>
+      <h2 id="about-title">{t("About")} <em>{t("me")}</em></h2>
+      <p>{t("Since 2023, my professional work has included rebuilding an older C#/.NET application from documentation and expected behaviour, as well as maintenance and debugging. I studied computer game development at Stockholm University and have a background in Java development.")}</p>
+      <p>{t("I'm looking to move into the games industry, especially gameplay and systems programming. I'm also open to software development and testing roles.")}</p>
       <div class="about-links"><a class="text-link" href="https://github.com/Ruscemp" target="_blank" rel="noopener noreferrer">{t("Explore GitHub ↗")}</a><a class="text-link" href="https://www.linkedin.com/in/jaanek-kerma-257383190/" target="_blank" rel="noopener noreferrer">{t("Connect on LinkedIn ↗")}</a></div>
     </div>
   </section>
@@ -101,8 +101,8 @@ const moreProjectCount = projects.length - featuredProjects.length;
 
   <section id="connect" class="contact-zone" aria-labelledby="contact-title">
     <div class="shell contact-inner">
-      <div><div class="section-eyebrow">{t("04 / LET'S CONNECT")}</div><h2 id="contact-title">{t("Have a problem")}<br />{t("worth")} <em>{t("solving?")}</em></h2></div>
-      <div class="contact-action"><p>{t("I'm interested in programming roles across games, software, and testing. I'd love to hear about what you're building.")}</p><a class="button button-dark" href={localPath("contact/")}>{t("Let’s talk")} <span aria-hidden="true">↗</span></a></div>
+      <div><div class="section-eyebrow">{t("04 / LET'S CONNECT")}</div><h2 id="contact-title">{t("Get in")}<br /><em>{t("touch")}</em></h2></div>
+      <div class="contact-action"><p>{t("If you have a programming or testing opportunity, feel free to contact me.")}</p><a class="button button-dark" href={localPath("contact/")}>{t("Let’s talk")} <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 </SiteLayout>

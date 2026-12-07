@@ -27,18 +27,9 @@ export const projectsMessages: Messages = {
     "sv": "PORTFÖLJ / ALLA PROJEKT",
     "ru": "ПОРТФОЛИО / ВСЕ ПРОЕКТЫ"
   },
-  "Selected": {
-    "sv": "Utvalda",
-    "ru": "Избранные"
-  },
-  "work.": {
-    "sv": "projekt.",
-    "ru": "работы."
-  },
-  "Game jams, university assignments and collaborative projects — grouped by origin, with searchable tools, mechanics and roles.": {
-    "sv": "Speljam, universitetsuppgifter och samarbetsprojekt — grupperade efter ursprung, med sökbara verktyg, mekaniker och roller.",
-    "ru": "Игровые джемы, университетские задания и командные проекты — сгруппированы по происхождению, с поиском по инструментам, механикам и ролям."
-  },
+  "My": { sv: "Mina", ru: "Мои" },
+  "projects": { sv: "projekt", ru: "проекты" },
+  "My game jam and university projects, including solo and team work.": { sv: "Mina speljam- och universitetsprojekt, både individuella och i team.", ru: "Мои проекты с игровых джемов и из университета, индивидуальные и командные." },
   "PROJECTS / 02 COLLECTIONS": {
     "sv": "PROJEKT / 02 SAMLINGAR",
     "ru": "ПРОЕКТОВ / 02 КОЛЛЕКЦИИ"
@@ -55,18 +46,9 @@ export const projectsMessages: Messages = {
     "sv": "HITTA ETT PROJEKT / FILTER",
     "ru": "НАЙТИ ПРОЕКТ / ФИЛЬТРЫ"
   },
-  "Find what": {
-    "sv": "Hitta det som",
-    "ru": "Найдите то, что"
-  },
-  "interests you.": {
-    "sv": "intresserar dig.",
-    "ru": "вам интересно."
-  },
-  "Search project names, genres, technical skills, or roles — and narrow the results with categories and tags.": {
-    "sv": "Sök efter projektnamn, genrer, tekniska färdigheter eller roller — och begränsa resultaten med kategorier och taggar.",
-    "ru": "Ищите по названиям проектов, жанрам, техническим навыкам или ролям, затем уточняйте результаты категориями и тегами."
-  },
+  "Search and": { sv: "Sök och", ru: "Поиск и" },
+  "filter projects": { sv: "filtrera projekt", ru: "фильтрация проектов" },
+  "Search by project name, genre, technology or role.": { sv: "Sök efter projektnamn, genre, teknik eller roll.", ru: "Поиск по названию проекта, жанру, технологии или роли." },
   "Search projects": {
     "sv": "Sök projekt",
     "ru": "Поиск проектов"
@@ -135,10 +117,7 @@ export const projectsMessages: Messages = {
     "sv": "Visa alla projekt",
     "ru": "Показать все проекты"
   },
-  "Time-boxed experiments focused on new mechanics, fast iteration and playable systems.": {
-    "sv": "Tidsbegränsade experiment med fokus på nya mekaniker, snabb iteration och spelbara system.",
-    "ru": "Ограниченные по времени эксперименты с новыми механиками, быстрыми итерациями и играбельными системами."
-  },
+  "Games I started during game jams, including prototypes still in development.": { sv: "Spel som jag påbörjade under speljam, inklusive prototyper som fortfarande är under utveckling.", ru: "Игры, которые я начал разрабатывать на игровых джемах, включая прототипы в разработке." },
   "Solo coursework and team-developed game projects from my game development studies.": {
     "sv": "Individuella kursuppgifter och spelprojekt utvecklade i team under mina studier i datorspelsutveckling.",
     "ru": "Индивидуальные учебные работы и командные игровые проекты, созданные во время обучения разработке игр."
