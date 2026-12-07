@@ -1,5 +1,6 @@
 import type { Messages } from './locale';
 export const homeMessages: Messages = {
+  '6D — in development': { sv: '6D – under utveckling', ru: '6D — в разработке' },
   "Jaanek Kerma — Game & Software Developer": {
     "sv": "Jaanek Kerma — Spel- och mjukvaruutvecklare",
     "ru": "Jaanek Kerma — Разработчик игр и ПО"

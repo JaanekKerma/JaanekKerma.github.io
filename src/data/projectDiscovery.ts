@@ -10,6 +10,10 @@ export interface ProjectDiscoveryMeta {
  * Keep in sync with the actual project descriptions; do not infer tags.
  */
 export const projectDiscovery: Record<string, ProjectDiscoveryMeta> = {
+  '6d': {
+    collection: 'game-jam',
+    tags: ['Game Jam', 'Unity', 'C#', '3D', 'Roguelite', 'In Development', 'Shooter', 'Procedural Generation'],
+  },
   'rumor-ruckus': {
     collection: 'game-jam',
     tags: ['Game Jam', 'Solo', 'Unity', 'C#', '2.5D', 'Simulation', 'Strategy', 'Emergent Gameplay', 'WebGL'],
