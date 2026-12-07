@@ -48,37 +48,37 @@ export const projects: Project[] = [
       "Game Systems",
       "Procedural Generation"
     ],
-    "summary": "A top-down 3D delivery roguelite in which you plan interdimensional routes, manage a spatial backpack and survive bullet-hell encounters. In development.",
+    "summary": "A top-down 3D roguelite about delivering packages between dimensions, packing a limited backpack and surviving bullet-hell combat. In development.",
     "lead": "Daring Department of Dubious Deliveries to Dangerous Dimensions. Six directions, infinite destinations and questionable guarantees.",
-    "context": "6D began during Wrapped Up 2026, a game jam themed around the magic of Christmas. The concept combines delivery contracts, inventory decisions and action combat with a persistent company headquarters. An integrated internal prototype exists; development continues and the game is not yet publicly available.",
-    "challenge": "Connect logistics and combat so that the same items, routes and decisions matter across an expedition. Keep item ownership, contract state and recovery consistent between rooms, expeditions and save/load, while allowing new mechanics to be added incrementally.",
+    "context": "I started 6D during Wrapped Up 2026, a game jam themed around the magic of Christmas. I wanted to combine delivery contracts with combat and inventory management, with a headquarters between expeditions. I have a playable internal prototype, but the game is not yet publicly available.",
+    "challenge": "I wanted the parcels you deliver to matter in combat too. The technical challenge is keeping track of the same item, its contract and any recovery records as the player moves between rooms, starts new expeditions or loads a save.",
     "systems": [
       {
         "title": "Routes, contracts and exploration",
-        "description": "The internal prototype connects seeded rooms, customer destinations and extraction points. Contract selection and route planning at headquarters give expeditions a purpose beyond combat."
+        "description": "At headquarters, players choose contracts and plan routes. The prototype connects seeded rooms, customer destinations and extraction points."
       },
       {
         "title": "Spatial inventory and combat",
-        "description": "A grid-based backpack and equipment slots share item identity with delivery contracts. Opening and borrowing cargo can modify combat, creating a trade-off between immediate survival and successful delivery."
+        "description": "Players can open packages they are supposed to deliver and use their contents in combat. Doing so can help them survive, but the package still belongs to the customer. The backpack, equipment and contract systems track the same item."
       },
       {
         "title": "Persistent consequences and recovery",
-        "description": "Skipped obligations can produce persistent incidents. Emergency extraction can leave items behind; a later expedition can recover the original item through a designated elite encounter. The prototype preserves item identity and custody across saves."
+        "description": "Skipping a delivery can cause problems on future expeditions. Emergency extraction can leave cargo behind, and players can recover the original item by defeating an elite enemy in a later run. Save files retain its identity and ownership."
       },
       {
         "title": "Headquarters and campaign state",
-        "description": "The internal build includes an interactive headquarters, campaign launch and return, checkpoint persistence, contracts, recovery records and seasonal decorations. Progression and content are still evolving."
+        "description": "The prototype has a walkable headquarters where players manage contracts, start expeditions, check recovery records and save progress. It also includes seasonal decorations. Progression and content are still in development."
       },
       {
         "title": "Engineering and quality assurance",
-        "description": "I set the gameplay direction, define requirements, review implementation and playtest milestones. Development uses AI-assisted workstreams with isolated Git branches, explicit integration boundaries and automated Unity EditMode and PlayMode tests. An earlier integrated prototype passed both suites and a Windows development-build diagnostic."
+        "description": "I set the gameplay direction, define requirements, review implementation and playtest builds. I coordinate AI-assisted development on separate Git branches and use Unity EditMode and PlayMode tests to check how the systems work together. An earlier integrated prototype passed both test suites and a diagnostic run of the Windows development build."
       }
     ],
     "notes": [
-      "Work in progress. This page describes the design and verified internal prototype, not a released game or a promise of final features.",
+      "Work in progress. The mechanics described here are from the internal prototype; they may change before release.",
       "I direct the project and make the design and acceptance decisions; generative AI assists implementation, design, testing and documentation.",
       "The diagram is a conceptual illustration of the gameplay loop, not an in-game screenshot.",
-      "Source code is not public; screenshots, a gameplay video and a playable release can be added when ready."
+      "The source code is private. There is no public build yet."
     ],
     "links": [],
     "featured": false,
@@ -100,37 +100,37 @@ export const projects: Project[] = [
       "WebGL"
     ],
     "summary": "A fantasy village simulation in which changing one word in a rumor can transform the relationships and decisions of an entire community.",
-    "lead": "Change a single word, then watch a society react. A systemic gameplay experiment about the difference between what happened and what people believe.",
+    "lead": "Change one word in a rumor and see how the village reacts.",
     "context": "Created for Tiny Loop Jam 2026 under the theme Small Action, Big Change. As an unseen chaos spirit, the player investigates villagers, changes individual words in rumors and advances time to observe the resulting consequences. The browser-playable prototype was published on November 27, 2026.",
-    "challenge": "Build a coherent social simulation in which the player alters information rather than directly controlling residents. Keep causal consequences, public and private knowledge, and the evolving village understandable while supporting different settlement sizes.",
+    "challenge": "I wanted players to influence villagers by changing what they believe, without controlling them directly. The challenge was making it possible to follow the consequences of a rumor across villages of different sizes, including what each resident knows.",
     "systems": [
       {
         "title": "Rumor rewriting and knowledge",
-        "description": "A one-word rewrite changes the remembered rumor for its existing knowers without changing physical history. Investigation uncovers secrets; information availability and public knowledge determine what the player can inspect."
+        "description": "Changing a word in a rumor changes what the villagers who know it remember. What actually happened remains unchanged. Players can investigate villagers to discover secrets, and what they know determines which information they can inspect."
       },
       {
         "title": "Emergent village simulation",
-        "description": "Residents have individual personalities, occupations, relationships, needs and goals. Their independent actions create social and economic consequences across settlements of 10–50 residents."
+        "description": "Each villager has a personality, occupation, relationships, needs and goals. In settlements of 10–50 residents, their decisions affect other villagers and the local economy."
       },
       {
         "title": "Simulation architecture and reproducibility",
-        "description": "A C# simulation core separates domain rules from Unity presentation. Seeded starting conditions support reproducible scenarios, and the weekly simulation advances independently of presentation playback speed."
+        "description": "The simulation runs in C#, separately from Unity's visual presentation. Using the same seed recreates the initial village, and changing the playback speed does not affect the weekly simulation."
       },
       {
         "title": "Resource management and feedback",
-        "description": "The spirit gains energy from the impact of its interventions; growing action costs and the possibility of discovery encourage meaningful choices. A weekly report communicates public developments and energy changes."
+        "description": "The spirit gains energy when its interventions have an effect. Actions become more expensive and villagers may discover the spirit. A weekly report shows public events and changes in energy."
       },
       {
         "title": "Interface, persistence and localization",
-        "description": "The explorable village, resident and building inspectors, rumor workbench, tutorial and illustrated 27-article Almanac expose the simulation to the player. Browser-local save/continue and English, Swedish and Russian localization support repeat play."
+        "description": "Players can explore the village, inspect residents and buildings, and edit rumors. The game has a tutorial and an illustrated Almanac with 27 articles. Saves are stored in the browser, and the interface supports English, Swedish and Russian."
       },
       {
         "title": "Testing and release quality",
-        "description": "Development used modular integration, Git workflows, automated Unity EditMode and PlayMode tests, and WebGL packaging checks. The final acceptance process also included browser playthrough and save/continue validation."
+        "description": "I coordinated development and integration through Git, with automated Unity EditMode and PlayMode tests and WebGL build checks. The release checks included a browser playthrough and testing save and continue."
       }
     ],
     "notes": [
-      "Published as a playable game-jam prototype, not a commercial production release.",
+      "Published as a playable game jam prototype.",
       "I established the concept, gameplay requirements, creative direction, development priorities and final acceptance decisions. Generative AI assisted programming, design, artwork, writing, localization, audio, testing and documentation.",
       "The system illustration represents the gameplay concept; it is not an in-game screenshot.",
       "Play the actual browser build and view the published screenshots on itch.io."
@@ -211,11 +211,11 @@ export const projects: Project[] = [
     summary:
       'A three-dimensional strategy game where arithmetic gates turn approaching enemies into your chosen lucky number.',
     lead:
-      'A tower-defense problem with a mathematical twist: instead of destroying incoming enemies, you transform their values.',
+      "A tower-defense game where you change the numerical values of incoming enemies to match a target.",
     context:
       "Created as a solo entry for the Official Unity Game Jam 2026. The game is playable in the browser and available for Windows. Its core idea is simple: choose a Lucky Number, then build arithmetic gates that make incoming values match it before they reach the Nexus.",
     challenge:
-      'Keep a three-dimensional network of enemy routes understandable while giving the player meaningful decisions about gate placement, numerical transformations, and limited resources.',
+      "I wanted players to be able to follow branching enemy routes in 3D and work out where to place arithmetic gates with limited resources.",
     systems: [
       {
         title: 'Arithmetic as the combat system',
@@ -230,14 +230,14 @@ export const projects: Project[] = [
       {
         title: 'Forecasting and progression',
         description:
-          'Incoming wave forecasts, resource management, and thirteen Lucky Number difficulties create a strategy problem that changes between runs.',
+          "Players can preview incoming waves, manage resources and choose from thirteen Lucky Numbers that affect difficulty.",
       },
     ],
     notes: [
       'Includes continuous and tactical gameplay flows.',
       'Supports keyboard and mouse, keyboard-only, and gamepad controls.',
       'English and Russian interfaces, with a built-in Almanac.',
-      'Creative direction and final decisions were made by the developer with generative-AI assistance across parts of production.',
+      "I made the creative decisions and directed development with generative AI assistance.",
     ],
     links: [
       { label: 'Play on itch.io', href: 'https://ruscemp.itch.io/fortunes-gate', primary: true },
@@ -252,20 +252,20 @@ export const projects: Project[] = [
     teamSize: 9,
     projectBackground: {
       "subtitle": "FPS - University - 9 weeks",
-      "idea": "Site Zero is about sharp decisions, faster reflexes, and learning how to outthink your opponent while the bullets are flying.\n\nInstead of pre-set loadouts, players start each round with only a basic pistol with bonuses for farming drones. To gain the upper hand, the players need to take down AI-controlled drones and reach the central lootbox to gather Batteries. These are used to unlock and upgrade new weapons in real time, forcing quick thinking and adaptability throughout each match.",
-      "concept": "Site Zero is a competitive 1v1 first-person arena looter shooter where fast movement, smart decisions, and precise aim decide the winner. Matches take place inside a partially-built industrial site, filled with vertical spaces, tight corridors, and open arenas. It’s a place built for creative movement, smart positioning, and calculated risk-taking. ",
-      "myRole": "Programmer"
+      "idea": "Players start each round with a basic pistol. Defeating AI-controlled drones and reaching the central lootbox earns Batteries, which can be spent on weapons and upgrades during the round.",
+      "concept": "The arena is a partially built industrial site with vertical spaces, tight corridors and open areas.",
+      "myRole": "I was one of five programmers in the nine-person team."
     },
     gallery: [
       {
         "title": "Gameplay",
-        "description": "Each round resets the playing field. There’s no long-term power gain between matches, which means every fight is decided by how well you adapt in the moment. The game loop balances PvP and PvE, with players choosing whether to hunt safer drones on the outskirts or dive into riskier central fights for bigger rewards.",
+        "description": "Weapons and upgrades reset between rounds. Players can hunt drones in safer areas or fight for larger rewards in the centre.",
         "url": "media/site-zero/gameplay.gif",
         "alt": "Gameplay"
       },
       {
         "title": "Site Zero Area",
-        "description": "Matches take place inside a partially-built industrial site, filled with vertical spaces, tight corridors, and open arenas. It’s a place built for creative movement, smart positioning, and calculated risk-taking. ",
+        "description": "The industrial arena contains vertical spaces, tight corridors and open areas.",
         "url": "media/site-zero/arena.avif",
         "alt": "Site Zero Area"
       }
@@ -278,16 +278,16 @@ export const projects: Project[] = [
     timeframe: '9-week university project',
     role: 'Programmer · Nine-person team',
     stack: ['Unreal Engine', 'First-person gameplay', 'Multiplayer concept'],
-    summary: "Site Zero is a competitive 1v1 first-person arena looter shooter where fast movement, smart decisions, and precise aim decide the winner. Set in a gritty dystopian future, enhanced operatives fight in high-stakes duels over unstable Electrum energy, inside an abandoned construction site.",
+    summary: "A 1v1 first-person shooter where players earn Batteries during each round to unlock and upgrade weapons. I worked as one of five programmers in a nine-person university team.",
     lead:
-      'A fast-paced arena shooter built around movement, aim, and split-second resource decisions.',
+      "Two players compete for resources and fight in an industrial arena.",
     context:
-      'Site Zero pits two enhanced operatives against one another over unstable Electrum energy in an abandoned construction site. It was developed as a nine-week university project.',
+      "We developed Site Zero in Unreal Engine as a nine-week university project. Two enhanced operatives fight over unstable Electrum energy in an abandoned construction site.",
     challenge:
-      'The game combines fast movement, drone encounters, 1v1 combat, and in-round weapon progression.',
+      "Our team had to combine competitive combat with drone encounters and weapon progression that resets between rounds.",
     systems: [
-      { title: 'Competitive arena design', description: 'The documented concept centers on a direct 1v1 confrontation.' },
-      { title: 'Movement and decisions', description: 'Fast movement, precision, and risk-taking are central to the stated gameplay experience.' },
+      { title: 'Competitive arena design', description: "Each round starts with basic pistols. Players fight drones and compete for Batteries to buy or upgrade weapons." },
+      { title: 'Movement and decisions', description: "Players can hunt drones on the outskirts or compete for larger rewards in the centre of the arena." },
     ],
     notes: ['The published game page credits me among five programmers in the nine-person team.', 'The downloadable Windows builds support two local players with different input configurations.'],
     links: [{ label: 'Download Site Zero', href: 'https://chhuusko.itch.io/site-zero', primary: true }],
@@ -300,9 +300,9 @@ export const projects: Project[] = [
     teamSize: 2,
     projectBackground: {
       "subtitle": "Action/Horror - University -   10 weeks",
-      "idea": "The player finds themselves on a rooftop during a stormy night with no idea how they got there. A brief voiceover explains that a monster is chasing them, but then everything is told through sound. The goal is to survive each round, where the danger increases with each round - the fence around the edges of the roof disappears until there is nothing left to prevent the player from falling to their death. The monster is an unidentified, terrifying creature that moves erratically, but always reveals itself through sound.",
-      "concept": "The game takes place on a large roof where the player navigates only through sound. The player can perform two actions: move in different directions and shoot. By listening to the strength of the wind, the monster's breathing, footsteps and roars, as well as background sounds (highway, forest, waterfall), the player orients himself in the world. The game has no graphics, everything is represented through sound.",
-      "myRole": "Developer. Responsibility here was not strictly defined between me and Elin (the other delevoper) and thus both of us were responsible for all. But the initial idea for this game was mine."
+      "idea": "The player finds themselves on a rooftop during a storm. A voiceover explains that a monster is chasing them. With each round, more of the fence disappears, until nothing prevents the player from falling off the roof. The monster moves erratically and can only be located by sound.",
+      "concept": "Players can move and shoot. Wind, the monster's breathing, footsteps and roars, and ambient sounds from a highway, forest and waterfall help them orient themselves. The game has no graphics.",
+      "myRole": "I came up with the original concept and developed the game together with Elin. We shared responsibility for its implementation."
     },
     gallery: [],
 
@@ -313,13 +313,13 @@ export const projects: Project[] = [
     timeframe: '10-week university project',
     role: 'Co-developer · Original concept · Two-person team',
     stack: ['Unreal Engine', 'C++', 'Spatial audio', 'Accessibility'],
-    summary: "Takstrid is a sound-driven action-horror adventure created primarily for blind players. Navigate a dangerous rooftop, follow the sound of the wind and the monster, avoid hazards and defeat the enemy - a completely new experience where your ears are your main weapon and where horror is created through sound.",
+    summary: "An action-horror game designed primarily for blind players. Navigate a rooftop and locate a monster using only sound.",
     lead:
-      'When visuals cannot carry information, sound needs to become the interface, the feedback, and the world itself.',
+      "Find the monster and avoid falling off the roof using sound alone.",
     context:
-      'Takstrid is a university game project built in Unreal Engine with C++. It was designed for players who cannot rely on visual cues, including blind players: orientation, threats, and interaction are communicated through sound instead of conventional graphics.',
+      "Elin and I developed Takstrid in Unreal Engine with C++ during a ten-week university project. We designed it primarily for blind players, using sound to communicate movement, threats and the environment.",
     challenge:
-      'Help players navigate and understand their surroundings without visual indicators, while preserving tension, precision, and a fair sense of agency.',
+      "We needed players to locate an enemy and judge the edge of a rooftop without seeing either.",
     systems: [
       {
         title: 'Audio as navigation',
@@ -329,18 +329,16 @@ export const projects: Project[] = [
       {
         title: 'Enemy presence and danger',
         description:
-          'Breathing, footsteps, roars and a heartbeat convey the monster’s direction, distance or proximity, building suspense through the soundscape.',
+          "The monster's breathing, footsteps and roars, along with a heartbeat, give players clues about its direction and proximity.",
       },
       {
         title: 'Action without a visual HUD',
         description:
-          'Movement, obstacles and weapon use depend on audible feedback, allowing the player to make choices from the information the game provides through sound.',
+          "Players move and shoot using audio feedback to judge their surroundings and actions.",
       },
     ],
     notes: [
-      'The experience was conceived without reliance on graphics, rather than as a conventional visually driven game with optional audio.',
       'I originated the concept and shared development responsibilities with one other developer.',
-      'The game relies on sound for navigation and moment-to-moment feedback.',
     ],
     links: [],
     featured: false,
@@ -352,32 +350,32 @@ export const projects: Project[] = [
     teamSize: 3,
     projectBackground: {
       "subtitle": "RPG - University - 5 weeks",
-      "idea": "Grim Farmlore was created to blend classic farming simulation with dark fantasy RPG elements. The goal was to create a mobile experience where players manage a farm while uncovering a mysterious narrative, making meaningful choices, and surviving in a cursed, story-rich world.",
-      "concept": "Grim Farmlore is a mobile RPG and farming simulator set in a dark fantasy world where players manage a cursed farm while uncovering ancient secrets and battling enemies. The game blends narrative-driven exploration, strategic farming, and branching dialogues.",
-      "myRole": "I was solely responsible for designing and implementing several core systems in the game, including the main menu, dialogue system, and interactable objects. My work covered both programming and integration of visual/audio effects, along with writing the story used in in-game dialogues and managing scene structure."
+      "idea": "We wanted to combine a farming simulator with a dark fantasy RPG in which players gradually uncover the story of a cursed farm.",
+      "concept": "Players cultivate a farm, explore surrounding areas, fight enemies and choose how to respond in conversations.",
+      "myRole": "I was responsible for the main menu, dialogue system and interactable objects. I also wrote the story used in dialogues, integrated visual and audio effects and managed the scene structure."
     },
     gallery: [
       {
         "title": "Main Menu Implementation",
-        "description": "This animated main menu was fully designed and programmed by me. I handled everything from layout and button functionality to visual transitions, sound effects, and localization integration, ensuring a smooth and responsive user experience that fits the game’s dark fantasy atmosphere.",
+        "description": "I designed and programmed the main menu, including its layout, buttons, transitions, sound effects and localization.",
         "url": "media/grim-farmlore/main-menu.gif",
         "alt": "Main Menu Implementation"
       },
       {
         "title": "Settings Panel Development",
-        "description": "I designed and programmed the game’s settings panel, including audio sliders, graphics quality control, and language selection with localization support. The system was built in Unity using custom scripts to ensure all settings persist and apply correctly across sessions, enhancing user accessibility and gameplay experience.",
+        "description": "I programmed the settings panel with audio sliders, graphics quality and language selection. Custom Unity scripts save these preferences and apply them in later sessions.",
         "url": "media/grim-farmlore/settings.png",
         "alt": "Settings Panel Development"
       },
       {
         "title": "Dialogue System with Ink Integration",
-        "description": "I implemented a branching dialogue system using the Ink narrative scripting language and integrated it into Unity. This system supports dynamic conversations, player choices, and real-time updates to the game state, enabling immersive storytelling and flexible narrative design.",
+        "description": "I integrated Ink with Unity to create branching conversations. Player choices affect dialogue and can update the game state.",
         "url": "media/grim-farmlore/dialogue.png",
         "alt": "Dialogue System with Ink Integration"
       },
       {
         "title": "Randomized Spawning System",
-        "description": "I developed a flexible spawning system in Unity that dynamically populates areas with randomized enemies and objects. The system accounts for spawn bounds, movement parameters, combat stats, and spawn frequency—allowing for varied encounters and procedural gameplay without manual placement.",
+        "description": "I programmed a system that randomly spawns enemies and objects within configurable areas, with settings for spawn frequency, movement and combat statistics.",
         "url": "media/grim-farmlore/spawning.png",
         "alt": "Randomized Spawning System"
       }
@@ -390,13 +388,13 @@ export const projects: Project[] = [
     timeframe: '5-week university project',
     role: 'Gameplay, UI & dialogue programming · Three-person team',
     stack: ['Unity', 'C#', 'Ink', 'Android'],
-    summary: "Grim Farmlore is a dark fantasy mobile game that combines RPG mechanics with farming simulation. Players cultivate a cursed farm, interact with NPCs, and explore a rich, story-driven world filled with mystery, combat, and choices that shape their journey.",
+    summary: "A dark fantasy farming RPG for Android. I programmed dialogue, menus, interactions and spawning systems in a three-person university team.",
     lead:
-      'Farming and storytelling meet a darker world of mysteries, encounters and character interactions.',
+      "Manage a cursed farm, talk to villagers and explore a dark forest.",
     context:
-      'Grim Farmlore is a pixel-art RPG and farming simulation developed as an academic Android project by a three-person team. Its world connects farm management, village characters, dark-forest exploration, enemies and story-driven interactions.',
+      "We developed Grim Farmlore for Android in Unity during a five-week university project. Players manage a cursed farm, talk to characters and encounter enemies in a pixel-art world.",
     challenge:
-      'Bring together a number of everyday gameplay interactions and narrative moments without losing coherence as the player moves among scenes and characters.',
+      "My work included connecting interactions, dialogue choices and scene changes so the player could move between areas and talk to characters.",
     systems: [
       {
         title: 'Dialogue and narrative integration',
@@ -416,7 +414,6 @@ export const projects: Project[] = [
     ],
     notes: [
       'Created for Android using Unity and C#.',
-      'My individual contributions are described separately from the overall team-developed game concept.',
       'The gallery includes original interface and implementation captures.',
     ],
     links: [],
@@ -429,20 +426,20 @@ export const projects: Project[] = [
     teamSize: 1,
     projectBackground: {
       "subtitle": "Puzzle - University - 2 Weeks",
-      "idea": "The goal was to reimagine the classic Tic-Tac-Toe game with a fun, thematic twist. I chose a playful Space Party theme to add personality and visual interest, while still focusing on clean mechanics and mobile-friendly interaction. The idea was to make a simple game feel dynamic and polished through animation, sound, and cohesive design.",
-      "concept": "As part of a university assignment, I developed a mobile-friendly Tic-Tac-Toe game with a cohesive Space theme. The goal was to create an engaging user experience using consistent visuals and smooth animations, bringing a playful twist to a classic game through stylized graphics and animated UI transitions.",
-      "myRole": "I was solely responsible for the entire project, handling everything from concept to completion. I designed and developed the game using Unity for implementation and Photoshop for creating all visual assets."
+      "idea": "I chose a Space Party theme and used animation and sound to give the game a distinct look without changing the rules of Tic-Tac-Toe.",
+      "concept": "The game uses a space-themed interface with animated transitions between menus and game states.",
+      "myRole": "I designed and developed the entire game myself, using Unity and Photoshop."
     },
     gallery: [
       {
         "title": "UI Animation & Game Logic Integration in Unity",
-        "description": "This screenshot showcases my implementation of animated UI transitions using Unity’s Animator and Timeline systems. I programmed custom game state logic to control panel visibility (e.g., Game Over, Restart, Choose a Side) and tied animations to these transitions via code. I structured the UI hierarchy and animations programmatically to ensure smooth, responsive user feedback throughout gameplay.",
+        "description": "I used Unity's Animator and Timeline to connect interface animations to game states such as choosing a side, ending a match and restarting. Custom game state logic controls which panels appear.",
         "url": "media/tic-tac-toe/ui-animation.jpg",
         "alt": "UI Animation & Game Logic Integration in Unity"
       },
       {
         "title": "Main Menu Screen – UI Setup & Player Selection",
-        "description": "This image shows the main menu screen where players select their side. I implemented the UI logic and transitions using Unity’s Animator system, and scripted the interaction to connect player choice with game state initialization. The visual layout and functionality were fully designed and programmed by me to support a cohesive user experience within the space-themed interface.",
+        "description": "I designed the side selection screen and scripted how the player's choice initializes the game state. Unity's Animator controls the transitions.",
         "url": "media/tic-tac-toe/main-menu.png",
         "alt": "Main Menu Screen – UI Setup & Player Selection"
       }
@@ -455,18 +452,18 @@ export const projects: Project[] = [
     timeframe: '2-week university project',
     role: 'Solo developer · Concept to completion',
     stack: ['Unity', 'C#', 'Photoshop'],
-    summary: "A mobile-optimized Tic-Tac-Toe game created as a university assignment, featuring a cohesive Space theme and playful animated UI. \n\nI designed and developed the entire project solo, using Unity for gameplay mechanics and interface logic, and Photoshop for all custom visual assets.",
+    summary: "A mobile-friendly Tic-Tac-Toe game with a space theme and animated menus. I developed it in Unity and made the artwork in Photoshop.",
     lead:
-      'A small project focused on the details that make a familiar interaction feel cohesive.',
+      "A two-week solo project about game logic and animated mobile interfaces.",
     context:
-      'Built solo as a two-week university assignment. The existing portfolio documents Unity gameplay and interface logic, with original space-themed artwork produced in Photoshop.',
+      "I made this game during a two-week university assignment, using Unity for gameplay and the interface and Photoshop for the artwork.",
     challenge:
-      'Turn a familiar three-by-three board game into a mobile-friendly experience with a consistent visual identity.',
+      "I wanted to make a familiar board game work on mobile, with animations that respond to each change in game state.",
     systems: [
-      { title: 'Gameplay implementation', description: 'Game flow and interface logic were built in Unity.' },
-      { title: 'Visual system', description: 'A cohesive space theme and animated UI were created with custom Photoshop assets.' },
+      { title: 'Gameplay implementation', description: "I programmed the game rules and interface logic in Unity." },
+      { title: 'Visual system', description: "I created the space-themed artwork in Photoshop and animated the interface in Unity." },
     ],
-    notes: ['The project gallery documents UI interactions and visual design.'],
+    notes: [],
     links: [],
     featured: false,
   },
@@ -481,17 +478,14 @@ export const projects: Project[] = [
     role: 'Solo developer',
     stack: ['Unity', '2D', 'HTML5'],
     summary: 'An early solo Unity platformer starring an agile ninja frog, with traps and grappling-hook movement.',
-    lead: 'An early browser-playable experiment in movement, obstacles, and 2D platforming.',
-    context: 'Created solo during early game-development studies at Stockholm University. The Unity platformer is published as a playable HTML5 project, and its page labels the game an incomplete work in progress.',
-    challenge: 'Build a playable platforming prototype that explores character movement, level flow, and environmental obstacles.',
+    lead: "A 2D platformer with traps and a grappling hook.",
+    context: "I made this Unity platformer early in my studies at Stockholm University. The incomplete prototype is playable in the browser.",
+    challenge: "I wanted to explore movement and how a grappling hook could help players navigate obstacles.",
     systems: [
       { title: 'Platform navigation', description: 'Guide the frog over platforms and around hazards and traps.' },
-      { title: 'Agile traversal', description: 'Experiment with platforming movement and grappling-hook traversal in a 2D environment.' },
-      { title: 'Browser-based playtesting', description: 'A playable HTML5 build is available on the public game page.' },
+      { title: 'Agile traversal', description: "The grappling hook gives the frog another way to move through the level." },
     ],
     notes: [
-      'Developed solo during my early university studies.',
-      'This is an incomplete early-stage game, presented as a learning project rather than a finished production.',
       'The illustration shown here is representative artwork, not an in-game screenshot.',
     ],
     links: [{ label: 'Play in browser', href: 'https://ruscemp.itch.io/ninja-frog-saga', primary: true }],

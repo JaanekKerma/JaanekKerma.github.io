@@ -29,6 +29,10 @@ for (const lang of locales) {
     for (const target of routes) {
       assert.ok(html.includes('href="' + base + localePath(lang, target) + '"'), label + ': missing localized navigation');
     }
+    if (route === '') {
+      const experience = { en: 'over three years of professional programming experience', sv: 'över tre års yrkeserfarenhet', ru: 'опытом профессиональной работы более трёх лет' };
+      assert.ok(html.includes(experience[lang]), label + ': missing revised professional introduction');
+    }
     if (route === 'projects/') {
       assert.equal((html.match(/<div\b[^>]*\bdata-project-item\b/g) ?? []).length, 8, label + ': gallery card count');
       assert.ok(html.includes('href="' + base + 'projects/6d/"'), label + ': missing 6D detail link');

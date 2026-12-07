@@ -28,18 +28,12 @@ export const contactMessages: Messages = {
     "sv": "04 / KONTAKT",
     "ru": "04 / КОНТАКТЫ"
   },
-  "Let's build": {
-    "sv": "Låt oss skapa",
-    "ru": "Давайте создадим"
-  },
+  "Contact me": { sv: "Kontakta mig", ru: "Связаться со мной" },
   "something good.": {
     "sv": "något bra.",
     "ru": "что-то хорошее."
   },
-  "Have an opportunity, a technical challenge, or an interesting idea? I'm interested in programming roles across game development, general software and testing.": {
-    "sv": "Har du en möjlighet, en teknisk utmaning eller en intressant idé? Jag är intresserad av programmeringsroller inom spelutveckling, generell mjukvaruutveckling och testning.",
-    "ru": "Есть предложение, техническая задача или интересная идея? Меня интересуют роли в игровой разработке, разработке ПО и тестировании."
-  },
+  "I'm interested in roles in game programming, software development and testing.": { sv: "Jag är intresserad av roller inom spelprogrammering, mjukvaruutveckling och testning.", ru: "Меня интересуют вакансии в программировании игр, разработке ПО и тестировании." },
   "Contact details and message form": {
     "sv": "Kontaktuppgifter och kontaktformulär",
     "ru": "Контактные данные и форма сообщения"
@@ -48,14 +42,8 @@ export const contactMessages: Messages = {
     "sv": "DIREKTKONTAKT",
     "ru": "ПРЯМАЯ СВЯЗЬ"
   },
-  "Find me here": {
-    "sv": "Här hittar du mig",
-    "ru": "Мои контакты"
-  },
-  "Prefer to reach out directly? You can contact me through email or phone, or connect through my professional profiles.": {
-    "sv": "Föredrar du direktkontakt? Du kan kontakta mig via e-post eller telefon, eller via mina professionella profiler.",
-    "ru": "Предпочитаете связаться напрямую? Напишите на электронную почту, позвоните или воспользуйтесь моими профессиональными профилями."
-  },
+  "Contact details": { sv: "Kontaktuppgifter", ru: "Контактные данные" },
+  "You can reach me by email, phone or LinkedIn.": { sv: "Du kan nå mig via e-post, telefon eller LinkedIn.", ru: "Со мной можно связаться по электронной почте, телефону или через LinkedIn." },
   "01 / EMAIL": {
     "sv": "01 / E-POST",
     "ru": "01 / ЭЛЕКТРОННАЯ ПОЧТА"
@@ -80,10 +68,7 @@ export const contactMessages: Messages = {
     "sv": "Skicka ett meddelande.",
     "ru": "Отправить сообщение."
   },
-  "Use this form to send a message to my email inbox. You can also reach me directly using the details beside the form.": {
-    "sv": "Använd formuläret för att skicka ett meddelande till min e-post. Du kan också nå mig direkt via kontaktuppgifterna bredvid formuläret.",
-    "ru": "Воспользуйтесь формой, чтобы отправить сообщение на мою почту. Также можно связаться со мной напрямую по указанным рядом контактам."
-  },
+  "This form sends your message to my email address.": { sv: "Formuläret skickar ditt meddelande till min e-postadress.", ru: "Форма отправляет ваше сообщение на мою электронную почту." },
   "Your name": {
     "sv": "Ditt namn",
     "ru": "Ваше имя"

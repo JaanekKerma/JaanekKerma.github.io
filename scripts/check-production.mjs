@@ -61,7 +61,7 @@ for (const file of listFiles(root).filter((p) => p.endsWith('.html'))) {
 }
 if (existsSync(join(root, 'index.html'))) {
   const home = readFileSync(join(root, 'index.html'), 'utf8');
-  if (!home.includes('Projects worth')) failures.push('Production homepage does not contain portfolio content');
+  if (!(home.includes('Selected') && home.includes('projects.'))) failures.push('Production homepage does not contain portfolio content');
   if (!home.includes('hero-visual-footer" href="/projects/rumor-ruckus/"')) failures.push('Rumor Ruckus flagship link missing');
   if (home.includes('DEVELOPMENT PREVIEW')) failures.push('Preview marker present on production homepage');
 }

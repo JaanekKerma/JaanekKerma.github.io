@@ -1,28 +1,16 @@
 import type { Project } from '../data/projects';
 import type { Locale, Messages } from './locale';
 const summaries: Messages = {
-  '6d': { sv: 'Ett tredimensionellt leveransroguelite med vy ovanifrån, där du planerar rutter mellan dimensioner, hanterar en ryggsäck med begränsat utrymme och överlever intensiva projektilstrider. Under utveckling.', ru: 'Трёхмерная игра в жанре roguelite с видом сверху: планируйте маршруты между измерениями, распределяйте предметы в рюкзаке и выживайте в боях с множеством снарядов. В разработке.' },
+  "6d": { sv: "Ett 3D-roguelite med vy ovanifrån där du levererar paket mellan dimensioner, packar en ryggsäck med begränsat utrymme och överlever intensiva projektilstrider. Under utveckling.", ru: "Трёхмерная игра в жанре roguelite с видом сверху: доставляйте посылки между измерениями, распределяйте предметы в рюкзаке с ограниченным местом и выживайте в боях с множеством снарядов. В разработке." },
   "rumor-ruckus": { "sv": "En fantasybysimulering där ändringen av ett enda ord i ett rykte kan förändra relationer och beslut i ett helt samhälle.", "ru": "Симуляция фэнтезийной деревни, в которой изменение одного слова в слухе может изменить отношения и решения целого сообщества." },
   "fortunes-gate": {
     "sv": "Ett tredimensionellt strategispel där aritmetiska portar omvandlar annalkande fiender till ditt valda lyckotal.",
     "ru": "Трёхмерная стратегия, в которой арифметические ворота преобразуют приближающихся врагов в выбранное вами счастливое число."
   },
-  "site-zero": {
-    "sv": "Site Zero är ett tävlingsinriktat förstapersonsskjutspel för 1 mot 1 där snabba rörelser, smarta beslut och precision avgör vinnaren. I en dystopisk framtid duellerar förbättrade operatörer om instabil Electrum-energi på en övergiven byggarbetsplats.",
-    "ru": "Site Zero — соревновательный шутер с видом от первого лица на арене 1 на 1, где победу определяют скорость, решения и меткость. В антиутопическом будущем усиленные бойцы сражаются за нестабильную энергию Electrum на заброшенной стройке."
-  },
-  "takstrid": {
-    "sv": "Takstrid är ett ljudbaserat action- och skräckäventyr, främst skapat för blinda spelare. Navigera på ett farligt tak, följ ljudet av vinden och monstret, undvik faror och besegra fienden. Öronen är ditt främsta vapen och skräcken skapas genom ljud.",
-    "ru": "Takstrid — звуковое приключение в жанре экшен-хоррор, созданное прежде всего для незрячих игроков. Перемещайтесь по опасной крыше, ориентируйтесь по звуку ветра и монстра, избегайте опасностей и победите врага. Слух — ваше главное оружие, а ужас создаётся звуком."
-  },
-  "grim-farmlore": {
-    "sv": "Grim Farmlore är ett mobilspel i mörk fantasy som kombinerar RPG-mekanik med jordbrukssimulering. Spelarna odlar på en förbannad gård, möter NPC:er och utforskar en berättelsedriven värld fylld av mysterier, strider och val.",
-    "ru": "Grim Farmlore — мобильная игра в жанре тёмного фэнтези, сочетающая RPG и симулятор фермы. Игроки развивают проклятую ферму, взаимодействуют с NPC и исследуют сюжетный мир, полный тайн, сражений и значимых решений."
-  },
-  "tic-tac-toe": {
-    "sv": "Ett mobilanpassat tre-i-rad-spel skapat som universitetsuppgift, med rymdtema och lekfullt animerat gränssnitt. Jag designade och utvecklade hela projektet själv, med Unity för spelmekanik och gränssnittslogik samt Photoshop för allt eget bildmaterial.",
-    "ru": "Адаптированная для мобильных устройств игра в крестики-нолики, созданная как университетское задание, с космической тематикой и анимированным интерфейсом. Я самостоятельно спроектировал и разработал проект, используя Unity для механик и интерфейса и Photoshop для всех собственных графических материалов."
-  },
+  "site-zero": { sv: "Ett förstapersonsskjutspel för 1 mot 1 där spelarna samlar batterier under varje runda för att låsa upp och uppgradera vapen. Jag var en av fem programmerare i ett universitetsteam på nio personer.", ru: "Шутер от первого лица для двух игроков: в каждом раунде игроки собирают батареи, чтобы открывать и улучшать оружие. Я был одним из пяти программистов в университетской команде из девяти человек." },
+  "takstrid": { sv: "Ett action- och skräckspel som främst är utformat för blinda spelare. Navigera på ett tak och lokalisera ett monster med hjälp av enbart ljud.", ru: "Экшен-хоррор, разработанный прежде всего для незрячих игроков. Ориентируйтесь на крыше и находите монстра только по звуку." },
+  "grim-farmlore": { sv: "Ett jordbruksrollspel i mörk fantasy för Android. Jag programmerade dialoger, menyer, interaktioner och system för att skapa fiender och objekt i ett universitetsteam på tre personer.", ru: "Фермерская RPG в жанре тёмного фэнтези для Android. В университетской команде из трёх человек я программировал диалоги, меню, взаимодействия и систему появления врагов и объектов." },
+  "tic-tac-toe": { sv: "Ett mobilanpassat tre-i-rad-spel med rymdtema och animerade menyer. Jag utvecklade det i Unity och skapade grafiken i Photoshop.", ru: "Мобильная версия крестиков-ноликов с космической тематикой и анимированными меню. Я разработал её на Unity и создал графику в Photoshop." },
   "ninja-frog-saga": {
     "sv": "Ett tidigt individuellt plattformsspel i Unity med en smidig ninjagroda, fällor och rörelse med änterhake.",
     "ru": "Ранний сольный платформер на Unity о ловкой лягушке-ниндзя, с ловушками и перемещением при помощи крюка-кошки."
