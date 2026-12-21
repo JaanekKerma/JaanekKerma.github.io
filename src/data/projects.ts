@@ -50,7 +50,7 @@ export const projects: Project[] = [
     ],
     "summary": "A top-down 3D roguelite about delivering packages between dimensions, packing a limited backpack and surviving bullet-hell combat. In development.",
     "lead": "Daring Department of Dubious Deliveries to Dangerous Dimensions. Six directions, infinite destinations and questionable guarantees.",
-    "context": "I started 6D during Wrapped Up 2026, a game jam themed around the magic of Christmas. I wanted to combine delivery contracts with combat and inventory management, with a headquarters between expeditions. I have a playable internal prototype, but the game is not yet publicly available.",
+    "context": "I started 6D during Wrapped Up 2026, a game jam themed around the magic of Christmas. The jam build is playable in your browser or as a Windows download. Fight through the Flooded Orchard, complete a paid delivery, and decide whether to keep useful gear for your next fight or give it away as a gift. Gifts earn Christmas Spirit, a currency you can spend at headquarters.",
     "challenge": "I wanted the parcels you deliver to matter in combat too. The technical challenge is keeping track of the same item, its contract and any recovery records as the player moves between rooms, starts new expeditions or loads a save.",
     "systems": [
       {
@@ -75,12 +75,22 @@ export const projects: Project[] = [
       }
     ],
     "notes": [
-      "Work in progress. The mechanics described here are from the internal prototype; they may change before release.",
+      "The jam build is public. The game is still in development, and its mechanics may change.",
       "I direct the project and make the design and acceptance decisions; generative AI assists implementation, design, testing and documentation.",
       "The diagram is a conceptual illustration of the gameplay loop, not an in-game screenshot.",
-      "The source code is private. There is no public build yet."
+      "The source code is private."
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Play the jam build on itch.io",
+        "href": "https://ruscemp.itch.io/6d",
+        "primary": true
+      },
+      {
+        "label": "Wrapped Up 2026 entry",
+        "href": "https://itch.io/jam/wrapped-up-2026/rate/5683589"
+      }
+    ],
     "featured": false,
     "detailed": true
   },
