@@ -32,6 +32,8 @@ const approvedRepositories = new Set([
   'ruscemp/roguelike-game',
   'ruscemp/unreal3drendering'
 ]);
+const sixdPlayUrl = 'https://ruscemp.itch.io/6d';
+const sixdJamUrl = 'https://itch.io/jam/wrapped-up-2026/rate/5683589';
 const allowedHosts = new Set([
   'jaanekkerma.github.io', 'github.com', 'www.linkedin.com',
   'ruscemp.itch.io', 'chhuusko.itch.io', 'formsubmit.co'
@@ -50,7 +52,8 @@ for (const file of listFiles(root).filter((p) => p.endsWith('.html'))) {
   }
   for (const match of html.matchAll(/\b(?:href|src|action)="(https:\/\/[^"]+)"/g)) {
     const url = new URL(match[1]);
-    if (!allowedHosts.has(url.hostname)) failures.push(path + ': unexpected destination ' + url.hostname);
+    const isSixdJamLink = file === join(root, 'projects/6d/index.html') && url.href === sixdJamUrl;
+    if (!allowedHosts.has(url.hostname) && !isSixdJamLink) failures.push(path + ': unexpected destination ' + url.hostname);
     if (url.hostname === 'github.com') {
       const parts = url.pathname.split('/').filter(Boolean);
       if (parts.length >= 2 && !approvedRepositories.has(parts.slice(0,2).join('/').toLowerCase())) {
@@ -67,7 +70,12 @@ if (existsSync(join(root, 'index.html'))) {
 }
 
 const sixdHtml = readFileSync(join(root, 'projects/6d/index.html'), 'utf8');
-if (!sixdHtml.includes('Work in progress') || !sixdHtml.includes('not yet publicly available')) failures.push('6D status missing');
+if (!sixdHtml.includes('The game is still in development') || /not yet publicly available|there is no public build yet/i.test(sixdHtml)) {
+  failures.push('6D must distinguish the public jam build from ongoing development');
+}
+for (const url of [sixdPlayUrl, sixdJamUrl]) {
+  if (!sixdHtml.includes('href="' + url + '"')) failures.push('6D release link missing: ' + url);
+}
 const rumorHtml = readFileSync(join(root, 'projects/rumor-ruckus/index.html'), 'utf8');
 if (!rumorHtml.includes('https://ruscemp.itch.io/rumor-ruckus') || !rumorHtml.includes('AI-assisted development')) failures.push('Rumor Ruckus play link or AI disclosure missing');
 
